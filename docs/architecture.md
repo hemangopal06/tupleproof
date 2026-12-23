@@ -222,7 +222,7 @@ sequenceDiagram
 | A real database has the last word | The model of SQL could be wrong, and has been. If an engine contradicts it, no proof is claimed. | A replay for every difference, up to 24 sample databases for every proof, and up to 200 when there is no proof. |
 | Processes, not threads | A solver call can take unbounded time or memory, and a thread cannot be killed. | About 150 MB for each worker. |
 | The queue is a database table | `FOR UPDATE SKIP LOCKED` lets any number of workers share one table. No broker to run. A crashed worker's lease expires and another takes the job. | Not for thousands of jobs a second. A check takes hundreds of milliseconds, so the queue is never the bottleneck. |
-| Limit the data segment, not the address space | DuckDB reserves over a gigabyte of addresses that it never touches. `RLIMIT_AS` stopped healthy checks; `RLIMIT_DATA` counts memory in use. | Linux only. |
+| Limit the data segment, not the address space | DuckDB reserves over a gigabyte of addresses that it never touches. `RLIMIT_AS` stopped healthy checks; `RLIMIT_DATA` counts memory in use. | Linux only. On Windows a check is only stopped when its time is up. |
 | An allowlist for SQL | Strangers type the queries. One read-only statement over known tables, with functions known to be harmless. [SECURITY.md](../SECURITY.md) has the rest. | A harmless function that is not on the list is refused until it is added. |
 | Parse in a process of its own | Parsing holds Python's global lock, and a long text can take seconds. In the API's own process that would hold up everyone. | Another 150 MB, and a few milliseconds for each submission. |
 

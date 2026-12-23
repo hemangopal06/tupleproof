@@ -40,6 +40,9 @@ git clone https://github.com/hemangopal06/tupleproof && cd tupleproof
 docker compose up --build        # http://localhost:8000
 ```
 
+**On Windows without Docker**, double-click `start.bat`. It needs [Node.js](https://nodejs.org) to build the page once
+and fetches everything else itself.
+
 **On the command line**, with [uv](https://docs.astral.sh/uv/) and no Docker. This is the example in the picture:
 
 ```console
