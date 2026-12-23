@@ -270,4 +270,4 @@ Point `TUPLEPROOF_TEST_POSTGRES` and `TUPLEPROOF_TEST_MYSQL` at scratch servers 
 | [docs/deployment.md](docs/deployment.md) | Running it, settings, monitoring |
 | [SECURITY.md](SECURITY.md) | What is defended against, and how |
 
-MIT licence. This is an AI-assisted portfolio project. The benchmark uses real historical data and hypothetical jobs. No utility or customer deployment is implied. The checks against real databases are how its output was held to account.
+MIT licence. This is an AI-assisted portfolio project. The checks against real databases are how its output was held to account.
