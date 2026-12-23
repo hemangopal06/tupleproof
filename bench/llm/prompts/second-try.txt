@@ -1,0 +1,3 @@
+{in}/schema.sql is a PostgreSQL schema. {feedback} holds SQL rewrites that did not hold up. Each entry has the goal, the original query ("sql"), the rewrite that was tried ("your_rewrite"), and what a checking tool said about it ("check_rewrite"). Write a new rewrite for each one.
+
+Write {out}: one JSON object that maps each id to the new SQL. Work only from those two files, and don't run any SQL. When the file is written, reply with just "done".

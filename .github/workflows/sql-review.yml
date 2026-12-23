@@ -1,0 +1,24 @@
+# Tupleproof reviewing SQL in its own repository. Open a pull request that changes a file under
+# examples/shop/models to see the comment it leaves.
+name: SQL review
+
+on:
+  pull_request:
+    paths: ["examples/shop/**/*.sql"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./
+        with:
+          schema: examples/shop/schema.sql
+          paths: examples/shop/models

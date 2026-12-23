@@ -1,0 +1,2 @@
+# The same line endings everywhere, so that scripts and dumps read alike on Windows.
+* text=auto eol=lf

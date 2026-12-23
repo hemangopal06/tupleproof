@@ -1,0 +1,88 @@
+name: Tupleproof
+description: Checks every SQL file a pull request changes. Proves the results stay the same, or shows data on which they don't.
+branding:
+  icon: check-square
+  color: blue
+
+inputs:
+  schema:
+    description: File with the CREATE TABLE statements.
+    required: true
+  dialect:
+    description: postgres, mysql, duckdb, sqlite, snowflake, bigquery or redshift.
+    default: postgres
+  paths:
+    description: Only review these files or folders. Separate several with spaces.
+    default: ""
+  base:
+    description: Compare with this branch or commit. Defaults to the branch the pull request targets.
+    default: ""
+  rows:
+    description: Prove for tables of up to this many rows.
+    default: "4"
+  seconds:
+    description: Time budget for each file.
+    default: "10"
+  comment:
+    description: Post the result as a comment on the pull request. Needs the pull-requests write permission.
+    default: "true"
+  fail:
+    description: Fail the job when a query's results change.
+    default: "true"
+
+outputs:
+  changed:
+    description: Whether any query was shown to return different results.
+    value: ${{ steps.review.outputs.changed }}
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v10.4.2
+      with:
+        python-version: "3.13"
+    - id: review
+      shell: bash
+      # Inputs arrive through the environment. Pasting them into the script would let them run as code.
+      env:
+        SOURCE: ${{ github.action_path }}
+        SCHEMA: ${{ inputs.schema }}
+        DIALECT: ${{ inputs.dialect }}
+        PATHS: ${{ inputs.paths }}
+        BASE: ${{ inputs.base || format('origin/{0}', github.base_ref) }}
+        ROWS: ${{ inputs.rows }}
+        SECONDS_EACH: ${{ inputs.seconds }}
+      run: |
+        report="$RUNNER_TEMP/tupleproof.md"
+        read -r -a paths <<< "$PATHS"
+        code=0
+        uvx --from "$SOURCE" tupleproof review --base "$BASE" --schema "$SCHEMA" --dialect "$DIALECT" \
+          --rows "$ROWS" --seconds "$SECONDS_EACH" --output "$report" -- "${paths[@]}" || code=$?
+        if [ "$code" -gt 1 ]; then exit "$code"; fi
+        cat "$report" >> "$GITHUB_STEP_SUMMARY"
+        echo "report=$report" >> "$GITHUB_OUTPUT"
+        echo "changed=$([ "$code" -eq 1 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+    - if: inputs.comment == 'true' && github.event_name == 'pull_request'
+      uses: actions/github-script@v9
+      env:
+        REPORT: ${{ steps.review.outputs.report }}
+      with:
+        script: |
+          const marker = "<!-- tupleproof -->";
+          const body = marker + "\n" + require("fs").readFileSync(process.env.REPORT, "utf8").slice(0, 60000);
+          const where = { ...context.repo, issue_number: context.issue.number };
+          try {
+            const comments = await github.paginate(github.rest.issues.listComments, where);
+            const mine = comments.find((c) => c.user.type === "Bot" && c.body.startsWith(marker));
+            if (mine) await github.rest.issues.updateComment({ ...context.repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ ...where, body });
+          } catch (e) {
+            // Pull requests from forks get a read-only token, which cannot comment.
+            if (e.status !== 403) throw e;
+            core.notice("The review could not be posted as a comment. It is in the job summary.");
+          }
+    - if: inputs.fail == 'true' && steps.review.outputs.changed == 'true'
+      shell: bash
+      run: |
+        echo "::error::A changed query returns different results. The job summary shows the data."
+        exit 1

@@ -1,0 +1,2053 @@
+{
+ "version": "0.1.0",
+ "recorded_on": "2026-12-22",
+ "examples": [
+  {
+   "id": "no-orders",
+   "title": "Customers who never ordered",
+   "claim": "NOT EXISTS is just a faster NOT IN.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT id\nFROM customers\nWHERE id NOT IN (\n  SELECT customer_id FROM orders\n)",
+   "b": "SELECT c.id\nFROM customers c\nWHERE NOT EXISTS (\n  SELECT 1 FROM orders o\n  WHERE o.customer_id = c.id\n)",
+   "same": false,
+   "trap": "not-in-null",
+   "dialect": "postgres"
+  },
+  {
+   "id": "count-paid",
+   "title": "How many orders are paid?",
+   "claim": "Counting matches and adding up ones and zeros are the same thing.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT COUNT(*) FILTER (\n  WHERE status = 'paid'\n) AS paid\nFROM orders",
+   "b": "SELECT SUM(\n  CASE WHEN status = 'paid' THEN 1 ELSE 0 END\n) AS paid\nFROM orders",
+   "same": false,
+   "trap": "sum-of-nothing",
+   "dialect": "postgres"
+  },
+  {
+   "id": "count-paid-by-customer",
+   "title": "Paid orders per customer",
+   "claim": "The same swap as before, but with a GROUP BY.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT customer_id,\n  COUNT(*) FILTER (WHERE status = 'paid') AS paid\nFROM orders\nGROUP BY customer_id",
+   "b": "SELECT customer_id,\n  SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) AS paid\nFROM orders\nGROUP BY customer_id",
+   "same": true,
+   "trap": null,
+   "dialect": "postgres"
+  },
+  {
+   "id": "gift-revenue",
+   "title": "Revenue from orders with a gift",
+   "claim": "A join reads better than EXISTS.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\nCREATE TABLE items (\n  id       INT PRIMARY KEY,\n  order_id INT NOT NULL REFERENCES orders (id),\n  qty      INT NOT NULL,\n  is_gift  BOOLEAN NOT NULL\n);\n",
+   "a": "SELECT SUM(o.amount) AS revenue\nFROM orders o\nWHERE EXISTS (\n  SELECT 1 FROM items i\n  WHERE i.order_id = o.id AND i.is_gift\n)",
+   "b": "SELECT SUM(o.amount) AS revenue\nFROM orders o\nJOIN items i ON i.order_id = o.id\nWHERE i.is_gift",
+   "same": false,
+   "trap": "join-fan-out",
+   "dialect": "postgres"
+  },
+  {
+   "id": "january",
+   "title": "Orders placed in January",
+   "claim": "BETWEEN covers the whole month.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT id\nFROM orders\nWHERE created_at >= '2024-01-01'\n  AND created_at <  '2024-02-01'",
+   "b": "SELECT id\nFROM orders\nWHERE created_at\n  BETWEEN '2024-01-01' AND '2024-01-31'",
+   "same": false,
+   "trap": "date-range-end",
+   "dialect": "postgres"
+  },
+  {
+   "id": "de-morgan",
+   "title": "Everything except big paid orders",
+   "claim": "Push the NOT inwards. NULLs will surely break this one.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT id\nFROM orders\nWHERE NOT (status = 'paid' AND amount > 100)",
+   "b": "SELECT id\nFROM orders\nWHERE status <> 'paid'\n   OR amount <= 100",
+   "same": true,
+   "trap": null,
+   "dialect": "postgres"
+  },
+  {
+   "id": "paid-only",
+   "title": "Paid orders for every customer",
+   "claim": "It does not matter where the filter goes.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT c.id, o.amount\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id\n  AND o.status = 'paid'",
+   "b": "SELECT c.id, o.amount\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id\nWHERE o.status = 'paid'",
+   "same": false,
+   "trap": "left-join-where",
+   "dialect": "postgres"
+  },
+  {
+   "id": "latest-order",
+   "title": "Date of each customer's latest order",
+   "claim": "ROW_NUMBER is the modern way to write MAX.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT customer_id, MAX(created_at) AS latest\nFROM orders\nGROUP BY customer_id",
+   "b": "SELECT customer_id, created_at AS latest\nFROM (\n  SELECT customer_id, created_at,\n    ROW_NUMBER() OVER (\n      PARTITION BY customer_id\n      ORDER BY created_at DESC\n    ) AS n\n  FROM orders\n) ranked\nWHERE n = 1",
+   "same": false,
+   "trap": "nulls-first-desc",
+   "dialect": "postgres"
+  },
+  {
+   "id": "latest-order-fixed",
+   "title": "The latest order, second attempt",
+   "claim": "NULLS LAST fixes the previous rewrite.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT customer_id, MAX(created_at) AS latest\nFROM orders\nGROUP BY customer_id",
+   "b": "SELECT customer_id, created_at AS latest\nFROM (\n  SELECT customer_id, created_at,\n    ROW_NUMBER() OVER (\n      PARTITION BY customer_id\n      ORDER BY created_at DESC NULLS LAST\n    ) AS n\n  FROM orders\n) ranked\nWHERE n = 1",
+   "same": true,
+   "trap": null,
+   "dialect": "postgres"
+  },
+  {
+   "id": "customer-totals",
+   "title": "Total spent by every customer",
+   "claim": "One join beats running a subquery per customer.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT c.id, COALESCE((\n  SELECT SUM(o.amount) FROM orders o\n  WHERE o.customer_id = c.id\n), 0) AS total\nFROM customers c",
+   "b": "SELECT c.id, COALESCE(SUM(o.amount), 0) AS total\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id",
+   "same": true,
+   "trap": null,
+   "dialect": "postgres"
+  },
+  {
+   "id": "average-quantity",
+   "title": "Average quantity per line",
+   "claim": "An average is a sum divided by a count.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\nCREATE TABLE items (\n  id       INT PRIMARY KEY,\n  order_id INT NOT NULL REFERENCES orders (id),\n  qty      INT NOT NULL,\n  is_gift  BOOLEAN NOT NULL\n);\n",
+   "a": "SELECT AVG(qty) AS average\nFROM items",
+   "b": "SELECT SUM(qty) / COUNT(*) AS average\nFROM items",
+   "same": false,
+   "trap": "integer-division",
+   "dialect": "postgres"
+  },
+  {
+   "id": "newest-order",
+   "title": "The newest order",
+   "claim": "Nobody needs the id in that ORDER BY.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT id\nFROM orders\nORDER BY created_at DESC NULLS LAST, id\nLIMIT 1",
+   "b": "SELECT id\nFROM orders\nORDER BY created_at DESC NULLS LAST\nLIMIT 1",
+   "same": false,
+   "trap": "lost-tie-breaker",
+   "dialect": "postgres"
+  },
+  {
+   "id": "newest-order-stable",
+   "title": "The newest order, made stable",
+   "claim": "Adding the id to ORDER BY cannot hurt.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT id\nFROM orders\nORDER BY created_at DESC NULLS LAST\nLIMIT 1",
+   "b": "SELECT id\nFROM orders\nORDER BY created_at DESC NULLS LAST, id\nLIMIT 1",
+   "same": true,
+   "trap": null,
+   "dialect": "postgres"
+  },
+  {
+   "id": "top-order",
+   "title": "Each customer's largest order",
+   "claim": "Swap a window function for LATERAL to use an index.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT customer_id, id\nFROM (\n  SELECT customer_id, id,\n    ROW_NUMBER() OVER (\n      PARTITION BY customer_id\n      ORDER BY amount DESC NULLS LAST, id\n    ) AS n\n  FROM orders\n  WHERE customer_id IS NOT NULL\n) ranked\nWHERE n = 1",
+   "b": "SELECT c.id, t.id\nFROM customers c\nCROSS JOIN LATERAL (\n  SELECT o.id FROM orders o\n  WHERE o.customer_id = c.id\n  ORDER BY o.amount DESC NULLS LAST, o.id\n  LIMIT 1\n) t",
+   "same": true,
+   "trap": null,
+   "dialect": "postgres"
+  },
+  {
+   "id": "next-day",
+   "title": "Players who came back the next day",
+   "claim": "A date plus 1 is tomorrow.",
+   "schema": "CREATE TABLE logins (\n  player INT,\n  day    DATE,\n  PRIMARY KEY (player, day)\n);\n",
+   "a": "SELECT DISTINCT x.player\nFROM logins x\nJOIN logins y ON y.player = x.player\n  AND y.day = x.day + INTERVAL 1 DAY",
+   "b": "SELECT DISTINCT x.player\nFROM logins x\nJOIN logins y ON y.player = x.player\n  AND y.day = x.day + 1",
+   "same": false,
+   "trap": "date-plus-number",
+   "dialect": "mysql"
+  },
+  {
+   "id": "average-stars",
+   "title": "Average stars, as a whole number",
+   "claim": "Work out the average first, then round it. Same numbers.",
+   "schema": "CREATE TABLE reviews (\n  id      INT PRIMARY KEY,\n  product INT NOT NULL,\n  stars   INT NOT NULL\n);\n",
+   "a": "SELECT product, CAST(AVG(stars) AS SIGNED) AS stars\nFROM reviews\nGROUP BY product",
+   "b": "WITH averages AS (\n  SELECT product, AVG(stars) AS average\n  FROM reviews\n  GROUP BY product\n)\nSELECT product, CAST(average AS SIGNED) AS stars\nFROM averages",
+   "same": false,
+   "trap": "average-cast",
+   "dialect": "mysql"
+  },
+  {
+   "id": "average-stars-postgres",
+   "title": "Average stars, in PostgreSQL",
+   "claim": "The same change in another database.",
+   "schema": "CREATE TABLE reviews (\n  id      INT PRIMARY KEY,\n  product INT NOT NULL,\n  stars   INT NOT NULL\n);\n",
+   "a": "SELECT product, CAST(AVG(stars) AS INT) AS stars\nFROM reviews\nGROUP BY product",
+   "b": "WITH averages AS (\n  SELECT product, AVG(stars) AS average\n  FROM reviews\n  GROUP BY product\n)\nSELECT product, CAST(average AS INT) AS stars\nFROM averages",
+   "same": true,
+   "trap": null,
+   "dialect": "postgres"
+  },
+  {
+   "id": "short-names",
+   "title": "Names that are too short",
+   "claim": "Both functions count the letters of a name.",
+   "schema": "CREATE TABLE staff (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  salary INT\n);\n",
+   "a": "SELECT id, name\nFROM staff\nWHERE LENGTH(name) < 3",
+   "b": "SELECT id, name\nFROM staff\nWHERE CHAR_LENGTH(name) < 3",
+   "same": false,
+   "trap": "length-in-bytes",
+   "dialect": "mysql"
+  },
+  {
+   "id": "moving-average",
+   "title": "A 30-day moving average",
+   "claim": "Thirty days, so 30 PRECEDING.",
+   "schema": "CREATE TABLE sales (\n  day   DATE PRIMARY KEY,\n  total INT NOT NULL\n);\n",
+   "a": "SELECT day, AVG(total) OVER (\n  ORDER BY day\n  ROWS BETWEEN 29 PRECEDING AND CURRENT ROW\n) AS average\nFROM sales",
+   "b": "SELECT day, AVG(total) OVER (\n  ORDER BY day\n  ROWS BETWEEN 30 PRECEDING AND CURRENT ROW\n) AS average\nFROM sales",
+   "same": false,
+   "trap": "one-constant",
+   "dialect": "postgres"
+  },
+  {
+   "id": "latest-hundred",
+   "title": "Paid orders among the latest 100",
+   "claim": "Filter first, so there is less to sort.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT id, amount\nFROM (\n  SELECT id, amount, status\n  FROM orders\n  ORDER BY id DESC\n  LIMIT 100\n) latest\nWHERE status = 'paid'",
+   "b": "SELECT id, amount\nFROM orders\nWHERE status = 'paid'\nORDER BY id DESC\nLIMIT 100",
+   "same": false,
+   "trap": "filter-and-limit",
+   "dialect": "postgres"
+  },
+  {
+   "id": "has-ordered",
+   "title": "Customers with at least one order",
+   "claim": "Shorter names, same query.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT c.name\nFROM customers c\nWHERE EXISTS (\n  SELECT 1 FROM orders o\n  WHERE o.customer_id = c.id\n)",
+   "b": "SELECT name\nFROM customers\nWHERE EXISTS (\n  SELECT 1 FROM orders\n  WHERE customer_id = id\n)",
+   "same": false,
+   "trap": "captured-column",
+   "dialect": "postgres"
+  },
+  {
+   "id": "second-salary",
+   "title": "The second-highest salary",
+   "claim": "The classic interview question, answered two ways.",
+   "schema": "CREATE TABLE staff (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  salary INT\n);\n",
+   "a": "SELECT MAX(salary) AS salary\nFROM staff\nWHERE salary < (\n  SELECT MAX(salary) FROM staff\n)",
+   "b": "SELECT salary\nFROM (\n  SELECT salary, DENSE_RANK() OVER (\n    ORDER BY salary DESC NULLS LAST\n  ) AS place\n  FROM staff\n) ranked\nWHERE place = 2",
+   "same": false,
+   "trap": "aggregate-of-nothing",
+   "dialect": "postgres"
+  },
+  {
+   "id": "not-paid",
+   "title": "Orders that are not paid",
+   "claim": "Two ways to include the ones with no status.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT id\nFROM orders\nWHERE COALESCE(status, '') <> 'paid'",
+   "b": "SELECT id\nFROM orders\nWHERE status IS DISTINCT FROM 'paid'",
+   "same": true,
+   "trap": null,
+   "dialect": "postgres"
+  },
+  {
+   "id": "january-dates",
+   "title": "January again, on a date column",
+   "claim": "Taking the date apart gives the same rows as a range.",
+   "schema": "CREATE TABLE visits (\n  id  INT PRIMARY KEY,\n  day DATE\n);\n",
+   "a": "SELECT id\nFROM visits\nWHERE day BETWEEN '2024-01-01' AND '2024-01-31'",
+   "b": "SELECT id\nFROM visits\nWHERE EXTRACT(YEAR FROM day) = 2024\n  AND EXTRACT(MONTH FROM day) = 1",
+   "same": true,
+   "trap": null,
+   "dialect": "postgres"
+  },
+  {
+   "id": "three-way-split",
+   "title": "Large, small and unknown amounts",
+   "claim": "Three filters that cover everything add up to no filter.",
+   "schema": "CREATE TABLE customers (\n  id     INT PRIMARY KEY,\n  name   TEXT NOT NULL,\n  region TEXT\n);\nCREATE TABLE orders (\n  id          INT PRIMARY KEY,\n  customer_id INT REFERENCES customers (id),\n  amount      DECIMAL(10, 2),\n  status      TEXT,\n  created_at  TIMESTAMP\n);\n",
+   "a": "SELECT id FROM orders WHERE amount > 100\nUNION ALL\nSELECT id FROM orders WHERE amount <= 100\nUNION ALL\nSELECT id FROM orders WHERE amount IS NULL",
+   "b": "SELECT id\nFROM orders",
+   "same": true,
+   "trap": null,
+   "dialect": "postgres"
+  }
+ ],
+ "reports": {
+  "no-orders": {
+   "verdict": "different",
+   "summary": "Different: 2 rows of data are enough to make the answers disagree.",
+   "dialect": "postgres",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "customers",
+      "columns": [
+       "id"
+      ],
+      "types": [
+       "integer"
+      ],
+      "used": [
+       true
+      ],
+      "rows": [
+       [
+        1
+       ]
+      ]
+     },
+     {
+      "name": "orders",
+      "columns": [
+       "customer_id"
+      ],
+      "types": [
+       "integer"
+      ],
+      "used": [
+       true
+      ],
+      "rows": [
+       [
+        null
+       ]
+      ]
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "id"
+     ],
+     "rows": [],
+     "unmatched": [],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "id"
+     ],
+     "rows": [
+      [
+       1
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": false,
+    "script": "CREATE TABLE customers (\n  id INTEGER NOT NULL,\n  PRIMARY KEY (id)\n);\nCREATE TABLE orders (\n  customer_id INTEGER,\n  FOREIGN KEY (customer_id) REFERENCES customers (id)\n);\n\nINSERT INTO customers (id) VALUES\n  (1);\nINSERT INTO orders (customer_id) VALUES\n  (NULL);\n\n-- first query\nSELECT id\nFROM customers\nWHERE id NOT IN (\n  SELECT customer_id FROM orders\n);\n\n-- second query\nSELECT c.id\nFROM customers c\nWHERE NOT EXISTS (\n  SELECT 1 FROM orders o\n  WHERE o.customer_id = c.id\n);",
+    "note": ""
+   },
+   "explanation": {
+    "title": "NOT IN returns nothing once the list contains a NULL",
+    "detail": "orders.customer_id is NULL in one row. SQL cannot tell whether that unknown value equals the one being tested, so NOT IN is never true for any row. On this data the first query returns no rows and the second returns 1 row.",
+    "trap": "not-in-null"
+   },
+   "fixes": [
+    {
+     "assumptions": [
+      {
+       "kind": "not_null",
+       "table": "orders",
+       "columns": [
+        "customer_id"
+       ],
+       "sentence": "orders.customer_id is never NULL",
+       "ddl": "ALTER TABLE orders ALTER COLUMN customer_id SET NOT NULL;",
+       "dbt": "version: 2\nmodels:\n  - name: orders\n    columns:\n      - name: customer_id\n        tests:\n          - not_null\n",
+       "probe": "SELECT COUNT(*) FROM orders WHERE customer_id IS NULL",
+       "violations": null,
+       "rows_checked": null
+      }
+     ],
+     "bound": 4
+    }
+   ],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 200,
+   "milliseconds": 264,
+   "engine": "DuckDB 2.0.1"
+  },
+  "count-paid": {
+   "verdict": "different",
+   "summary": "Different: an empty database is enough to make the answers disagree.",
+   "dialect": "postgres",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "orders",
+      "columns": [
+       "status"
+      ],
+      "types": [
+       "text"
+      ],
+      "used": [
+       true
+      ],
+      "rows": []
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "paid"
+     ],
+     "rows": [
+      [
+       0
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "paid"
+     ],
+     "rows": [
+      [
+       null
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": false,
+    "script": "CREATE TABLE orders (\n  status VARCHAR\n);\n\n-- first query\nSELECT COUNT(*) FILTER (\n  WHERE status = 'paid'\n) AS paid\nFROM orders;\n\n-- second query\nSELECT SUM(\n  CASE WHEN status = 'paid' THEN 1 ELSE 0 END\n) AS paid\nFROM orders;",
+    "note": ""
+   },
+   "explanation": {
+    "title": "SUM of nothing is NULL, not 0",
+    "detail": "With no rows to add up, SUM returns NULL. One query ends up with 0 here and the other with NULL. On this data the first query returns 0 and the second returns NULL.",
+    "trap": "sum-of-nothing"
+   },
+   "fixes": [
+    {
+     "assumptions": [
+      {
+       "kind": "not_empty",
+       "table": "orders",
+       "columns": [],
+       "sentence": "orders is never empty",
+       "ddl": "-- orders must hold at least one row; no constraint can enforce this",
+       "dbt": "version: 2\nmodels:\n  - name: orders\n    tests:\n      - dbt_utils.at_least_one:\n          column_name: status\n",
+       "probe": "SELECT CASE WHEN EXISTS (SELECT 1 FROM orders) THEN 0 ELSE 1 END",
+       "violations": null,
+       "rows_checked": null
+      }
+     ],
+     "bound": 4
+    }
+   ],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 200,
+   "milliseconds": 100,
+   "engine": "DuckDB 2.0.1"
+  },
+  "count-paid-by-customer": {
+   "verdict": "proven",
+   "summary": "Proven: the queries return the same rows for every database with up to 4 rows per table.",
+   "dialect": "postgres",
+   "proof": {
+    "bound": 4,
+    "relied_on": [],
+    "scope": [
+     "Every database with up to 4 rows per table. Larger tables are not covered.",
+     "Arithmetic is exact. Overflow, infinity, NaN, negative zero, and the digits lost in / and floating point are not modelled."
+    ],
+    "bounds": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "seconds": [
+     0.002,
+     0.0019,
+     0.003,
+     0.003
+    ],
+    "ties_covered": false,
+    "ties_excluded": false,
+    "relied_on_exact": true
+   },
+   "counterexample": null,
+   "explanation": null,
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 2400,
+   "milliseconds": 293,
+   "engine": "DuckDB 2.0.1"
+  },
+  "gift-revenue": {
+   "verdict": "different",
+   "summary": "Different: 3 rows of data are enough to make the answers disagree.",
+   "dialect": "postgres",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "orders",
+      "columns": [
+       "id",
+       "amount"
+      ],
+      "types": [
+       "integer",
+       "decimal"
+      ],
+      "used": [
+       true,
+       true
+      ],
+      "rows": [
+       [
+        1,
+        "1"
+       ]
+      ]
+     },
+     {
+      "name": "items",
+      "columns": [
+       "order_id",
+       "is_gift"
+      ],
+      "types": [
+       "integer",
+       "boolean"
+      ],
+      "used": [
+       true,
+       true
+      ],
+      "rows": [
+       [
+        1,
+        true
+       ],
+       [
+        1,
+        true
+       ]
+      ]
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "revenue"
+     ],
+     "rows": [
+      [
+       "1"
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "revenue"
+     ],
+     "rows": [
+      [
+       "2"
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": false,
+    "script": "CREATE TABLE orders (\n  id INTEGER NOT NULL,\n  amount DECIMAL(10, 2),\n  PRIMARY KEY (id)\n);\nCREATE TABLE items (\n  order_id INTEGER NOT NULL,\n  is_gift BOOLEAN NOT NULL,\n  FOREIGN KEY (order_id) REFERENCES orders (id)\n);\n\nINSERT INTO orders (id, amount) VALUES\n  (1, 1);\nINSERT INTO items (order_id, is_gift) VALUES\n  (1, TRUE),\n  (1, TRUE);\n\n-- first query\nSELECT SUM(o.amount) AS revenue\nFROM orders o\nWHERE EXISTS (\n  SELECT 1 FROM items i\n  WHERE i.order_id = o.id AND i.is_gift\n);\n\n-- second query\nSELECT SUM(o.amount) AS revenue\nFROM orders o\nJOIN items i ON i.order_id = o.id\nWHERE i.is_gift;",
+    "note": ""
+   },
+   "explanation": {
+    "title": "The join repeats rows",
+    "detail": "Two rows in items share the same order_id, so each row they join to appears twice, and the query adds it up more than once. On this data the first query returns 1 and the second returns 2.",
+    "trap": "join-fan-out"
+   },
+   "fixes": [
+    {
+     "assumptions": [
+      {
+       "kind": "unique",
+       "table": "items",
+       "columns": [
+        "order_id"
+       ],
+       "sentence": "items.order_id is never repeated",
+       "ddl": "ALTER TABLE items ADD CONSTRAINT items_order_id_key UNIQUE (order_id);",
+       "dbt": "version: 2\nmodels:\n  - name: items\n    columns:\n      - name: order_id\n        tests:\n          - unique\n",
+       "probe": "SELECT COALESCE(SUM(n - 1), 0) FROM (SELECT COUNT(*) AS n FROM items GROUP BY order_id HAVING COUNT(*) > 1) d",
+       "violations": null,
+       "rows_checked": null
+      }
+     ],
+     "bound": 4
+    }
+   ],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 200,
+   "milliseconds": 310,
+   "engine": "DuckDB 2.0.1"
+  },
+  "january": {
+   "verdict": "different",
+   "summary": "Different: 1 row of data is enough to make the answers disagree.",
+   "dialect": "postgres",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "orders",
+      "columns": [
+       "id",
+       "created_at"
+      ],
+      "types": [
+       "integer",
+       "timestamp"
+      ],
+      "used": [
+       true,
+       true
+      ],
+      "rows": [
+       [
+        1,
+        "2024-01-31 00:00:01"
+       ]
+      ]
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "id"
+     ],
+     "rows": [
+      [
+       1
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "id"
+     ],
+     "rows": [],
+     "unmatched": [],
+     "error": null
+    },
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": false,
+    "script": "CREATE TABLE orders (\n  id INTEGER NOT NULL,\n  created_at TIMESTAMP,\n  PRIMARY KEY (id)\n);\n\nINSERT INTO orders (id, created_at) VALUES\n  (1, TIMESTAMP '2024-01-31 00:00:01');\n\n-- first query\nSELECT id\nFROM orders\nWHERE created_at >= '2024-01-01'\n  AND created_at <  '2024-02-01';\n\n-- second query\nSELECT id\nFROM orders\nWHERE created_at\n  BETWEEN '2024-01-01' AND '2024-01-31';",
+    "note": ""
+   },
+   "explanation": {
+    "title": "The date range stops at midnight, so most of its last day is missing",
+    "detail": "orders.created_at holds a time of day. A bare date as the upper limit means 00:00 on that date, so anything later that day falls outside it. Use < with the following day instead. On this data the first query returns 1 row and the second returns no rows.",
+    "trap": "date-range-end"
+   },
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 200,
+   "milliseconds": 143,
+   "engine": "DuckDB 2.0.1"
+  },
+  "de-morgan": {
+   "verdict": "proven",
+   "summary": "Proven: the queries return the same rows for every database with up to 4 rows per table.",
+   "dialect": "postgres",
+   "proof": {
+    "bound": 4,
+    "relied_on": [],
+    "scope": [
+     "Every database with up to 4 rows per table. Larger tables are not covered.",
+     "NUMERIC columns hold numbers. PostgreSQL would also store NaN there."
+    ],
+    "bounds": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "seconds": [
+     0.0014,
+     0.0011,
+     0.0011,
+     0.0013
+    ],
+    "ties_covered": false,
+    "ties_excluded": false,
+    "relied_on_exact": true
+   },
+   "counterexample": null,
+   "explanation": null,
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 2400,
+   "milliseconds": 344,
+   "engine": "DuckDB 2.0.1"
+  },
+  "paid-only": {
+   "verdict": "different",
+   "summary": "Different: 1 row of data is enough to make the answers disagree.",
+   "dialect": "postgres",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "customers",
+      "columns": [
+       "id"
+      ],
+      "types": [
+       "integer"
+      ],
+      "used": [
+       true
+      ],
+      "rows": [
+       [
+        1
+       ]
+      ]
+     },
+     {
+      "name": "orders",
+      "columns": [
+       "customer_id",
+       "amount",
+       "status"
+      ],
+      "types": [
+       "integer",
+       "decimal",
+       "text"
+      ],
+      "used": [
+       true,
+       true,
+       true
+      ],
+      "rows": []
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "id",
+      "amount"
+     ],
+     "rows": [
+      [
+       1,
+       null
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "id",
+      "amount"
+     ],
+     "rows": [],
+     "unmatched": [],
+     "error": null
+    },
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": false,
+    "script": "CREATE TABLE customers (\n  id INTEGER NOT NULL,\n  PRIMARY KEY (id)\n);\nCREATE TABLE orders (\n  customer_id INTEGER,\n  amount DECIMAL(10, 2),\n  status VARCHAR,\n  FOREIGN KEY (customer_id) REFERENCES customers (id)\n);\n\nINSERT INTO customers (id) VALUES\n  (1);\n\n-- first query\nSELECT c.id, o.amount\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id\n  AND o.status = 'paid';\n\n-- second query\nSELECT c.id, o.amount\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id\nWHERE o.status = 'paid';",
+    "note": ""
+   },
+   "explanation": {
+    "title": "A WHERE filter on the joined table undoes the LEFT JOIN",
+    "detail": "Rows without a match have NULLs in every orders column, and the WHERE clause throws those rows away. In the ON clause the same condition would keep them. On this data the first query returns 1 row and the second returns no rows.",
+    "trap": "left-join-where"
+   },
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 200,
+   "milliseconds": 169,
+   "engine": "DuckDB 2.0.1"
+  },
+  "latest-order": {
+   "verdict": "different",
+   "summary": "Different: 2 rows of data are enough to make the answers disagree.",
+   "dialect": "postgres",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "orders",
+      "columns": [
+       "customer_id",
+       "created_at"
+      ],
+      "types": [
+       "integer",
+       "timestamp"
+      ],
+      "used": [
+       true,
+       true
+      ],
+      "rows": [
+       [
+        1,
+        null
+       ],
+       [
+        1,
+        "2024-01-01 00:00:00"
+       ]
+      ]
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "customer_id",
+      "latest"
+     ],
+     "rows": [
+      [
+       1,
+       "2024-01-01 00:00:00"
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "customer_id",
+      "latest"
+     ],
+     "rows": [
+      [
+       1,
+       null
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": false,
+    "script": "CREATE TABLE orders (\n  customer_id INTEGER,\n  created_at TIMESTAMP\n);\n\nINSERT INTO orders (customer_id, created_at) VALUES\n  (1, NULL),\n  (1, TIMESTAMP '2024-01-01 00:00:00');\n\n-- first query\nSELECT customer_id, MAX(created_at) AS latest\nFROM orders\nGROUP BY customer_id;\n\n-- second query\nSELECT customer_id, created_at AS latest\nFROM (\n  SELECT customer_id, created_at,\n    ROW_NUMBER() OVER (\n      PARTITION BY customer_id\n      ORDER BY created_at DESC\n    ) AS n\n  FROM orders\n) ranked\nWHERE n = 1;",
+    "note": ""
+   },
+   "explanation": {
+    "title": "NULL sorts first in descending order",
+    "detail": "orders.created_at is NULL in one row, and PostgreSQL puts NULLs first when sorting with DESC. The 'latest' row is therefore the one with no value. Add NULLS LAST. On this data the first query returns 2024-01-01 00:00:00 and the second returns NULL.",
+    "trap": "nulls-first-desc"
+   },
+   "fixes": [
+    {
+     "assumptions": [
+      {
+       "kind": "not_null",
+       "table": "orders",
+       "columns": [
+        "created_at"
+       ],
+       "sentence": "orders.created_at is never NULL",
+       "ddl": "ALTER TABLE orders ALTER COLUMN created_at SET NOT NULL;",
+       "dbt": "version: 2\nmodels:\n  - name: orders\n    columns:\n      - name: created_at\n        tests:\n          - not_null\n",
+       "probe": "SELECT COUNT(*) FROM orders WHERE created_at IS NULL",
+       "violations": null,
+       "rows_checked": null
+      }
+     ],
+     "bound": 4
+    },
+    {
+     "assumptions": [
+      {
+       "kind": "unique",
+       "table": "orders",
+       "columns": [
+        "customer_id"
+       ],
+       "sentence": "orders.customer_id is never repeated or NULL",
+       "ddl": "ALTER TABLE orders ADD CONSTRAINT orders_customer_id_key UNIQUE (customer_id); ALTER TABLE orders ALTER COLUMN customer_id SET NOT NULL;",
+       "dbt": "version: 2\nmodels:\n  - name: orders\n    columns:\n      - name: customer_id\n        tests:\n          - unique\n          - not_null\n",
+       "probe": "SELECT (SELECT COUNT(*) FROM orders WHERE customer_id IS NULL) + (SELECT COALESCE(SUM(n - 1), 0) FROM (SELECT COUNT(*) AS n FROM orders GROUP BY customer_id HAVING COUNT(*) > 1) d)",
+       "violations": null,
+       "rows_checked": null
+      }
+     ],
+     "bound": 4
+    }
+   ],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 200,
+   "milliseconds": 1175,
+   "engine": "DuckDB 2.0.1"
+  },
+  "latest-order-fixed": {
+   "verdict": "proven",
+   "summary": "Proven: for every database with up to 4 rows per table, the rewrite returns one of the answers that the original may give.",
+   "dialect": "postgres",
+   "proof": {
+    "bound": 4,
+    "relied_on": [],
+    "scope": [
+     "Every database with up to 4 rows per table. Larger tables are not covered.",
+     "Dates from the years 1 to 9999.",
+     "When rows tie, SQL lets the database choose. Every answer the rewrite can give, the original can too. The reverse was not asked."
+    ],
+    "bounds": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "seconds": [
+     0.002,
+     0.026,
+     0.243,
+     0.5664
+    ],
+    "ties_covered": true,
+    "ties_excluded": false,
+    "relied_on_exact": true
+   },
+   "counterexample": null,
+   "explanation": null,
+   "fixes": [],
+   "caveats": [
+    "The rewrite does not say which row to take when rows tie, so its answer may vary between runs. A unique column at the end of the ORDER BY would settle it."
+   ],
+   "reason": null,
+   "databases_tested": 2400,
+   "milliseconds": 1435,
+   "engine": "DuckDB 2.0.1"
+  },
+  "customer-totals": {
+   "verdict": "proven",
+   "summary": "Proven: the queries return the same rows for every database with up to 4 rows per table.",
+   "dialect": "postgres",
+   "proof": {
+    "bound": 4,
+    "relied_on": [
+     "customers.id is never NULL",
+     "customers.id is unique"
+    ],
+    "scope": [
+     "Every database with up to 4 rows per table. Larger tables are not covered.",
+     "Arithmetic is exact. Overflow, infinity, NaN, negative zero, and the digits lost in / and floating point are not modelled."
+    ],
+    "bounds": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "seconds": [
+     0.0016,
+     0.0066,
+     0.0287,
+     0.1328
+    ],
+    "ties_covered": false,
+    "ties_excluded": false,
+    "relied_on_exact": true
+   },
+   "counterexample": null,
+   "explanation": null,
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 2400,
+   "milliseconds": 842,
+   "engine": "DuckDB 2.0.1"
+  },
+  "average-quantity": {
+   "verdict": "different",
+   "summary": "Different: 3 rows of data are enough to make the answers disagree.",
+   "dialect": "postgres",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "items",
+      "columns": [
+       "qty"
+      ],
+      "types": [
+       "integer"
+      ],
+      "used": [
+       true
+      ],
+      "rows": [
+       [
+        1
+       ],
+       [
+        2
+       ],
+       [
+        1
+       ]
+      ]
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "average"
+     ],
+     "rows": [
+      [
+       "1.3333333333333333"
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "average"
+     ],
+     "rows": [
+      [
+       1
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": false,
+    "script": "CREATE TABLE items (\n  qty INTEGER NOT NULL\n);\n\nINSERT INTO items (qty) VALUES\n  (1),\n  (2),\n  (1);\n\n-- first query\nSELECT AVG(qty) AS average\nFROM items;\n\n-- second query\nSELECT SUM(qty) / COUNT(*) AS average\nFROM items;",
+    "note": ""
+   },
+   "explanation": {
+    "title": "Dividing two whole numbers drops the fraction",
+    "detail": "In PostgreSQL, 3 / 2 is 1. Multiply by 1.0 or cast one side to DECIMAL to keep the fraction. On this data the first query returns 1.3333333333333333 and the second returns 1.",
+    "trap": "integer-division"
+   },
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 200,
+   "milliseconds": 161,
+   "engine": "DuckDB 2.0.1"
+  },
+  "newest-order": {
+   "verdict": "different",
+   "summary": "Different: with 2 rows of data the rewrite may return something the original never does.",
+   "dialect": "postgres",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "orders",
+      "columns": [
+       "id",
+       "created_at"
+      ],
+      "types": [
+       "integer",
+       "timestamp"
+      ],
+      "used": [
+       true,
+       true
+      ],
+      "rows": [
+       [
+        2,
+        "2024-01-01 00:00:00"
+       ],
+       [
+        1,
+        "2024-01-01 00:00:00"
+       ]
+      ]
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "id"
+     ],
+     "rows": [
+      [
+       1
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "id"
+     ],
+     "rows": [
+      [
+       2
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": true,
+    "script": "CREATE TABLE orders (\n  id INTEGER NOT NULL,\n  created_at TIMESTAMP,\n  PRIMARY KEY (id)\n);\n\nINSERT INTO orders (id, created_at) VALUES\n  (2, TIMESTAMP '2024-01-01 00:00:00'),\n  (1, TIMESTAMP '2024-01-01 00:00:00');\n\n-- first query\nSELECT id\nFROM orders\nORDER BY created_at DESC NULLS LAST, id\nLIMIT 1;\n\n-- second query (rows tie here, so your database may pick another one)\nSELECT id\nFROM orders\nORDER BY created_at DESC NULLS LAST\nLIMIT 1;",
+    "note": ""
+   },
+   "explanation": {
+    "title": "The rewrite does not settle which of two tied rows comes first",
+    "detail": "Two rows are equal on created_at, so the second query may put either one first. The first query always gives the same answer. On this data the first query returns 1 and the second returns 2.",
+    "trap": "lost-tie-breaker"
+   },
+   "fixes": [
+    {
+     "assumptions": [
+      {
+       "kind": "unique",
+       "table": "orders",
+       "columns": [
+        "created_at"
+       ],
+       "sentence": "orders.created_at is never repeated or NULL",
+       "ddl": "ALTER TABLE orders ADD CONSTRAINT orders_created_at_key UNIQUE (created_at); ALTER TABLE orders ALTER COLUMN created_at SET NOT NULL;",
+       "dbt": "version: 2\nmodels:\n  - name: orders\n    columns:\n      - name: created_at\n        tests:\n          - unique\n          - not_null\n",
+       "probe": "SELECT (SELECT COUNT(*) FROM orders WHERE created_at IS NULL) + (SELECT COALESCE(SUM(n - 1), 0) FROM (SELECT COUNT(*) AS n FROM orders GROUP BY created_at HAVING COUNT(*) > 1) d)",
+       "violations": null,
+       "rows_checked": null
+      }
+     ],
+     "bound": 4
+    }
+   ],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 400,
+   "milliseconds": 1272,
+   "engine": "DuckDB 2.0.1"
+  },
+  "newest-order-stable": {
+   "verdict": "proven",
+   "summary": "Proven: for every database with up to 4 rows per table, the rewrite returns one of the answers that the original may give.",
+   "dialect": "postgres",
+   "proof": {
+    "bound": 4,
+    "relied_on": [],
+    "scope": [
+     "Every database with up to 4 rows per table. Larger tables are not covered.",
+     "Dates from the years 1 to 9999.",
+     "When rows tie, SQL lets the database choose. Every answer the rewrite can give, the original can too. The reverse was not asked."
+    ],
+    "bounds": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "seconds": [
+     0.0013,
+     0.151,
+     0.2263,
+     0.2989
+    ],
+    "ties_covered": true,
+    "ties_excluded": false,
+    "relied_on_exact": true
+   },
+   "counterexample": null,
+   "explanation": null,
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 2400,
+   "milliseconds": 2798,
+   "engine": "DuckDB 2.0.1"
+  },
+  "top-order": {
+   "verdict": "proven",
+   "summary": "Proven: the queries return the same rows for every database with up to 4 rows per table.",
+   "dialect": "postgres",
+   "proof": {
+    "bound": 4,
+    "relied_on": [
+     "customers.id is unique",
+     "orders.customer_id refers to customers"
+    ],
+    "scope": [
+     "Every database with up to 4 rows per table. Larger tables are not covered.",
+     "NUMERIC columns hold numbers. PostgreSQL would also store NaN there."
+    ],
+    "bounds": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "seconds": [
+     0.0022,
+     0.0193,
+     0.131,
+     0.2294
+    ],
+    "ties_covered": false,
+    "ties_excluded": false,
+    "relied_on_exact": true
+   },
+   "counterexample": null,
+   "explanation": null,
+   "fixes": [],
+   "caveats": [
+    "Columns are matched by position. Their names differ: customer_id / id."
+   ],
+   "reason": null,
+   "databases_tested": 2400,
+   "milliseconds": 2474,
+   "engine": "DuckDB 2.0.1"
+  },
+  "next-day": {
+   "verdict": "different",
+   "summary": "Different: 2 rows of data are enough to make the answers disagree.",
+   "dialect": "mysql",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "logins",
+      "columns": [
+       "player",
+       "day"
+      ],
+      "types": [
+       "integer",
+       "date"
+      ],
+      "used": [
+       true,
+       true
+      ],
+      "rows": [
+       [
+        1,
+        "2024-01-01"
+       ],
+       [
+        1,
+        "2023-12-31"
+       ]
+      ]
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "player"
+     ],
+     "rows": [
+      [
+       1
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "player"
+     ],
+     "rows": [],
+     "unmatched": [],
+     "error": null
+    },
+    "confirmed_on": [
+     "MySQL 8.0.46",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": false,
+    "script": "CREATE TABLE logins (\n  player INTEGER NOT NULL,\n  day DATE NOT NULL,\n  PRIMARY KEY (player, day)\n);\n\nINSERT INTO logins (player, day) VALUES\n  (1, DATE '2024-01-01'),\n  (1, DATE '2023-12-31');\n\n-- first query\nSELECT DISTINCT x.player\nFROM logins x\nJOIN logins y ON y.player = x.player\n  AND y.day = x.day + INTERVAL 1 DAY;\n\n-- second query\nSELECT DISTINCT x.player\nFROM logins x\nJOIN logins y ON y.player = x.player\n  AND y.day = x.day + 1;",
+    "note": ""
+   },
+   "explanation": {
+    "title": "MySQL adds 1 to a date as if it were a number",
+    "detail": "The date 31 January 2024 becomes the number 20240131, and adding 1 gives 20240132, which is no date. It works until the last day of a month. Write + INTERVAL 1 DAY instead. On this data the first query returns 1 row and the second returns no rows.",
+    "trap": "date-plus-number"
+   },
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 200,
+   "milliseconds": 317,
+   "engine": "DuckDB 2.0.1"
+  },
+  "average-stars": {
+   "verdict": "different",
+   "summary": "Different: 2 rows of data are enough to make the answers disagree.",
+   "dialect": "mysql",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "reviews",
+      "columns": [
+       "product",
+       "stars"
+      ],
+      "types": [
+       "integer",
+       "integer"
+      ],
+      "used": [
+       true,
+       true
+      ],
+      "rows": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "product",
+      "stars"
+     ],
+     "rows": [
+      [
+       1,
+       0
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "product",
+      "stars"
+     ],
+     "rows": [
+      [
+       1,
+       1
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "confirmed_on": [
+     "MySQL 8.0.46",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": false,
+    "script": "CREATE TABLE reviews (\n  product INTEGER NOT NULL,\n  stars INTEGER NOT NULL\n);\n\nINSERT INTO reviews (product, stars) VALUES\n  (1, 0),\n  (1, 1);\n\n-- first query\nSELECT product, CAST(AVG(stars) AS SIGNED) AS stars\nFROM reviews\nGROUP BY product;\n\n-- second query\nWITH averages AS (\n  SELECT product, AVG(stars) AS average\n  FROM reviews\n  GROUP BY product\n)\nSELECT product, CAST(average AS SIGNED) AS stars\nFROM averages;",
+    "note": ""
+   },
+   "explanation": {
+    "title": "MySQL rounds an average differently once it has left its query",
+    "detail": "A CAST written directly around AVG rounds a half to the even number, so 2.5 becomes 2. The same average read from a subquery is an ordinary decimal, and there 2.5 becomes 3. ROUND(AVG(...)) gives 3 in both places. On this data the first query returns 0 and the second returns 1.",
+    "trap": "average-cast"
+   },
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 200,
+   "milliseconds": 181,
+   "engine": "DuckDB 2.0.1"
+  },
+  "average-stars-postgres": {
+   "verdict": "proven",
+   "summary": "Proven: the queries return the same rows for every database with up to 4 rows per table.",
+   "dialect": "postgres",
+   "proof": {
+    "bound": 4,
+    "relied_on": [],
+    "scope": [
+     "Every database with up to 4 rows per table. Larger tables are not covered.",
+     "Arithmetic is exact. Overflow, infinity, NaN, negative zero, and the digits lost in / and floating point are not modelled."
+    ],
+    "bounds": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "seconds": [
+     0.001,
+     0.0013,
+     0.0016,
+     0.0023
+    ],
+    "ties_covered": false,
+    "ties_excluded": false,
+    "relied_on_exact": true
+   },
+   "counterexample": null,
+   "explanation": null,
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 2400,
+   "milliseconds": 310,
+   "engine": "DuckDB 2.0.1"
+  },
+  "short-names": {
+   "verdict": "different",
+   "summary": "Different: 1 row of data is enough to make the answers disagree.",
+   "dialect": "mysql",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "staff",
+      "columns": [
+       "id",
+       "name"
+      ],
+      "types": [
+       "integer",
+       "text"
+      ],
+      "used": [
+       true,
+       true
+      ],
+      "rows": [
+       [
+        1,
+        "\u00e9a"
+       ]
+      ]
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "id",
+      "name"
+     ],
+     "rows": [],
+     "unmatched": [],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "id",
+      "name"
+     ],
+     "rows": [
+      [
+       1,
+       "\u00e9a"
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "confirmed_on": [
+     "MySQL 8.0.46",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": false,
+    "script": "CREATE TABLE staff (\n  id INTEGER NOT NULL,\n  name VARCHAR NOT NULL,\n  PRIMARY KEY (id)\n);\n\nINSERT INTO staff (id, name) VALUES\n  (1, '\u00e9a');\n\n-- first query\nSELECT id, name\nFROM staff\nWHERE LENGTH(name) < 3;\n\n-- second query\nSELECT id, name\nFROM staff\nWHERE CHAR_LENGTH(name) < 3;",
+    "note": ""
+   },
+   "explanation": {
+    "title": "LENGTH counts bytes in MySQL, not characters",
+    "detail": "'\u00e9a' has 2 characters and takes 3 bytes. CHAR_LENGTH counts characters. On this data the first query returns no rows and the second returns 1 row.",
+    "trap": "length-in-bytes"
+   },
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 200,
+   "milliseconds": 129,
+   "engine": "DuckDB 2.0.1"
+  },
+  "moving-average": {
+   "verdict": "different",
+   "summary": "Different: 4 rows of data are enough to make the answers disagree, with 2 and 3 in place of 29 and 30 to keep the example small.",
+   "dialect": "postgres",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "sales",
+      "columns": [
+       "day",
+       "total"
+      ],
+      "types": [
+       "date",
+       "integer"
+      ],
+      "used": [
+       true,
+       true
+      ],
+      "rows": [
+       [
+        "2024-01-02",
+        1
+       ],
+       [
+        "2024-01-03",
+        2
+       ],
+       [
+        "2024-01-04",
+        1
+       ],
+       [
+        "2024-01-01",
+        1
+       ]
+      ]
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "day",
+      "average"
+     ],
+     "rows": [
+      [
+       "2024-01-01",
+       "1"
+      ],
+      [
+       "2024-01-02",
+       "1"
+      ],
+      [
+       "2024-01-03",
+       "1.3333333333333333"
+      ],
+      [
+       "2024-01-04",
+       "1.3333333333333333"
+      ]
+     ],
+     "unmatched": [
+      3
+     ],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "day",
+      "average"
+     ],
+     "rows": [
+      [
+       "2024-01-01",
+       "1"
+      ],
+      [
+       "2024-01-02",
+       "1"
+      ],
+      [
+       "2024-01-03",
+       "1.3333333333333333"
+      ],
+      [
+       "2024-01-04",
+       "1.25"
+      ]
+     ],
+     "unmatched": [
+      3
+     ],
+     "error": null
+    },
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": false,
+    "script": "CREATE TABLE sales (\n  day DATE NOT NULL,\n  total INTEGER NOT NULL,\n  PRIMARY KEY (day)\n);\n\nINSERT INTO sales (day, total) VALUES\n  (DATE '2024-01-02', 1),\n  (DATE '2024-01-03', 2),\n  (DATE '2024-01-04', 1),\n  (DATE '2024-01-01', 1);\n\n-- first query, with 2 and 3 in place of 29 and 30\nSELECT\n  day,\n  AVG(total) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS average\nFROM sales;\n\n-- second query, with 2 and 3 in place of 29 and 30\nSELECT\n  day,\n  AVG(total) OVER (ORDER BY day ROWS BETWEEN 3 PRECEDING AND CURRENT ROW) AS average\nFROM sales;",
+    "note": "This is with 2 and 3 in place of 29 and 30, to keep the example small."
+   },
+   "explanation": {
+    "title": "One query says 2 and the other 3",
+    "detail": "Apart from that they are the same. On this data both return 4 rows, and 1 of them differs.",
+    "trap": "one-constant"
+   },
+   "fixes": [],
+   "caveats": [
+    "The queries' own numbers were tried as well: on PostgreSQL 16.16 and DuckDB 2.0.1, a database of 31 rows shows the difference."
+   ],
+   "reason": null,
+   "databases_tested": 600,
+   "milliseconds": 424,
+   "engine": "DuckDB 2.0.1"
+  },
+  "latest-hundred": {
+   "verdict": "different",
+   "summary": "Different: 3 rows of data are enough to make the answers disagree, with 2 in place of 100 to keep the example small.",
+   "dialect": "postgres",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "orders",
+      "columns": [
+       "id",
+       "amount",
+       "status"
+      ],
+      "types": [
+       "integer",
+       "decimal",
+       "text"
+      ],
+      "used": [
+       true,
+       true,
+       true
+      ],
+      "rows": [
+       [
+        0,
+        "1",
+        "paid"
+       ],
+       [
+        1,
+        "1",
+        "a"
+       ],
+       [
+        2,
+        "1",
+        "a"
+       ]
+      ]
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "id",
+      "amount"
+     ],
+     "rows": [],
+     "unmatched": [],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "id",
+      "amount"
+     ],
+     "rows": [
+      [
+       0,
+       "1"
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": false,
+    "script": "CREATE TABLE orders (\n  id INTEGER NOT NULL,\n  amount DECIMAL(10, 2),\n  status VARCHAR,\n  PRIMARY KEY (id)\n);\n\nINSERT INTO orders (id, amount, status) VALUES\n  (0, 1, 'paid'),\n  (1, 1, 'a'),\n  (2, 1.00, 'a');\n\n-- first query, with 2 in place of 100\nSELECT\n  id,\n  amount\nFROM (\n  SELECT\n    id,\n    amount,\n    status\n  FROM orders\n  ORDER BY\n    id DESC\n  LIMIT 2\n) AS latest\nWHERE\n  status = 'paid';\n\n-- second query, with 2 in place of 100\nSELECT\n  id,\n  amount\nFROM orders\nWHERE\n  status = 'paid'\nORDER BY\n  id DESC\nLIMIT 2;",
+    "note": "This is with 2 in place of 100, to keep the example small."
+   },
+   "explanation": {
+    "title": "The filter has moved to the other side of the LIMIT",
+    "detail": "The first query takes its rows and then filters them. The other filters first and reaches further. On this data the first query returns no rows and the second returns 1 row.",
+    "trap": "filter-and-limit"
+   },
+   "fixes": [],
+   "caveats": [
+    "The queries' own numbers were tried as well: on PostgreSQL 16.16 and DuckDB 2.0.1, a database of 101 rows shows the difference."
+   ],
+   "reason": null,
+   "databases_tested": 600,
+   "milliseconds": 477,
+   "engine": "DuckDB 2.0.1"
+  },
+  "has-ordered": {
+   "verdict": "different",
+   "summary": "Different: 2 rows of data are enough to make the answers disagree.",
+   "dialect": "postgres",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "customers",
+      "columns": [
+       "id",
+       "name"
+      ],
+      "types": [
+       "integer",
+       "text"
+      ],
+      "used": [
+       true,
+       true
+      ],
+      "rows": [
+       [
+        2,
+        "a"
+       ]
+      ]
+     },
+     {
+      "name": "orders",
+      "columns": [
+       "id",
+       "customer_id"
+      ],
+      "types": [
+       "integer",
+       "integer"
+      ],
+      "used": [
+       true,
+       true
+      ],
+      "rows": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "name"
+     ],
+     "rows": [
+      [
+       "a"
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "name"
+     ],
+     "rows": [],
+     "unmatched": [],
+     "error": null
+    },
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": false,
+    "script": "CREATE TABLE customers (\n  id INTEGER NOT NULL,\n  name VARCHAR NOT NULL,\n  PRIMARY KEY (id)\n);\nCREATE TABLE orders (\n  id INTEGER NOT NULL,\n  customer_id INTEGER,\n  PRIMARY KEY (id),\n  FOREIGN KEY (customer_id) REFERENCES customers (id)\n);\n\nINSERT INTO customers (id, name) VALUES\n  (2, 'a');\nINSERT INTO orders (id, customer_id) VALUES\n  (1, 2);\n\n-- first query\nSELECT c.name\nFROM customers c\nWHERE EXISTS (\n  SELECT 1 FROM orders o\n  WHERE o.customer_id = c.id\n);\n\n-- second query\nSELECT name\nFROM customers\nWHERE EXISTS (\n  SELECT 1 FROM orders\n  WHERE customer_id = id\n);",
+    "note": ""
+   },
+   "explanation": {
+    "title": "A column in the subquery is not the one it looks like",
+    "detail": "Inside the subquery, id without a table name means orders.id, not customers.id. The subquery ignores the outer row, so its test gives the same result for all of them. Write customers.id in full. On this data the first query returns 1 row and the second returns no rows.",
+    "trap": "captured-column"
+   },
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 200,
+   "milliseconds": 188,
+   "engine": "DuckDB 2.0.1"
+  },
+  "second-salary": {
+   "verdict": "different",
+   "summary": "Different: an empty database is enough to make the answers disagree.",
+   "dialect": "postgres",
+   "proof": null,
+   "counterexample": {
+    "tables": [
+     {
+      "name": "staff",
+      "columns": [
+       "salary"
+      ],
+      "types": [
+       "integer"
+      ],
+      "used": [
+       true
+      ],
+      "rows": []
+     }
+    ],
+    "result_a": {
+     "columns": [
+      "salary"
+     ],
+     "rows": [
+      [
+       null
+      ]
+     ],
+     "unmatched": [
+      0
+     ],
+     "error": null
+    },
+    "result_b": {
+     "columns": [
+      "salary"
+     ],
+     "rows": [],
+     "unmatched": [],
+     "error": null
+    },
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "found_by": "search",
+    "order_only": false,
+    "on_tie": false,
+    "script": "CREATE TABLE staff (\n  salary INTEGER\n);\n\n-- first query\nSELECT MAX(salary) AS salary\nFROM staff\nWHERE salary < (\n  SELECT MAX(salary) FROM staff\n);\n\n-- second query\nSELECT salary\nFROM (\n  SELECT salary, DENSE_RANK() OVER (\n    ORDER BY salary DESC NULLS LAST\n  ) AS place\n  FROM staff\n) ranked\nWHERE place = 2;",
+    "note": ""
+   },
+   "explanation": {
+    "title": "An aggregate over nothing is still a row",
+    "detail": "Without GROUP BY, functions like MAX and SUM always return one row, holding NULL when there was nothing to work on. The other query returns no row at all. On this data the first query returns 1 row and the second returns no rows.",
+    "trap": "aggregate-of-nothing"
+   },
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 200,
+   "milliseconds": 99,
+   "engine": "DuckDB 2.0.1"
+  },
+  "not-paid": {
+   "verdict": "proven",
+   "summary": "Proven: the queries return the same rows for every database with up to 4 rows per table.",
+   "dialect": "postgres",
+   "proof": {
+    "bound": 4,
+    "relied_on": [],
+    "scope": [
+     "Every database with up to 4 rows per table. Larger tables are not covered."
+    ],
+    "bounds": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "seconds": [
+     0.002,
+     0.0017,
+     0.0017,
+     0.0018
+    ],
+    "ties_covered": false,
+    "ties_excluded": false,
+    "relied_on_exact": true
+   },
+   "counterexample": null,
+   "explanation": null,
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 2400,
+   "milliseconds": 255,
+   "engine": "DuckDB 2.0.1"
+  },
+  "january-dates": {
+   "verdict": "proven",
+   "summary": "Proven: the queries return the same rows for every database with up to 4 rows per table.",
+   "dialect": "postgres",
+   "proof": {
+    "bound": 4,
+    "relied_on": [],
+    "scope": [
+     "Every database with up to 4 rows per table. Larger tables are not covered.",
+     "Dates from 2023 to 2025, because the queries take dates apart."
+    ],
+    "bounds": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "seconds": [
+     0.0056,
+     0.0087,
+     0.0152,
+     0.0191
+    ],
+    "ties_covered": false,
+    "ties_excluded": false,
+    "relied_on_exact": true
+   },
+   "counterexample": null,
+   "explanation": null,
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 2400,
+   "milliseconds": 452,
+   "engine": "DuckDB 2.0.1"
+  },
+  "three-way-split": {
+   "verdict": "proven",
+   "summary": "Proven: the queries return the same rows for every database with up to 4 rows per table.",
+   "dialect": "postgres",
+   "proof": {
+    "bound": 4,
+    "relied_on": [],
+    "scope": [
+     "Every database with up to 4 rows per table. Larger tables are not covered.",
+     "NUMERIC columns hold numbers. PostgreSQL would also store NaN there."
+    ],
+    "bounds": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "seconds": [
+     0.0022,
+     0.0024,
+     0.0034,
+     0.0052
+    ],
+    "ties_covered": false,
+    "ties_excluded": false,
+    "relied_on_exact": true
+   },
+   "counterexample": null,
+   "explanation": null,
+   "fixes": [],
+   "caveats": [],
+   "reason": null,
+   "databases_tested": 2400,
+   "milliseconds": 411,
+   "engine": "DuckDB 2.0.1"
+  }
+ }
+}

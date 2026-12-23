@@ -1,0 +1,88 @@
+# The whole system on one machine: docker compose up --build, then open http://localhost:8000
+#
+# The API and the workers are separate so each can be scaled on its own:
+#   docker compose up --build --scale worker=4
+
+x-app: &app
+  build: .
+  image: tupleproof
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  environment: &settings
+    TUPLEPROOF_DATABASE_URL: postgresql+psycopg://tupleproof:${POSTGRES_PASSWORD:-tupleproof}@queue/tupleproof
+    TUPLEPROOF_REPLAY_POSTGRES: postgresql://replay:replay@replay/scratch  # an ordinary role, see deploy/replay.sql
+    TUPLEPROOF_API_KEY_HASHES: ${TUPLEPROOF_API_KEY_HASHES:-}
+    TUPLEPROOF_REQUESTS_PER_MINUTE: ${TUPLEPROOF_REQUESTS_PER_MINUTE:-30}
+    TUPLEPROOF_CLIENT_IP_HEADER: ${TUPLEPROOF_CLIENT_IP_HEADER:-}
+    TUPLEPROOF_WORKER_MEMORY_MB: ${TUPLEPROOF_WORKER_MEMORY_MB:-1024}
+
+services:
+  queue:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tupleproof
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tupleproof}
+    volumes: [queue:/var/lib/postgresql/data]
+    networks: [queue]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, tupleproof]  # by address: during setup only the socket answers
+      interval: 3s
+      retries: 20
+
+  # Counterexamples run here. It holds no data, so losing or resetting it costs nothing. It cannot
+  # reach the queue or the internet, and the role that runs the queries owns nothing but a scratch database.
+  replay:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tupleproof}
+    volumes: [./deploy/replay.sql:/docker-entrypoint-initdb.d/replay.sql:ro]
+    tmpfs: [/var/lib/postgresql/data]
+    networks: [replay]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, replay, -d, scratch]
+      interval: 3s
+      retries: 20
+
+  migrate:
+    <<: *app
+    restart: "no"
+    command: [alembic, upgrade, head]
+    networks: [queue]
+    depends_on:
+      queue: { condition: service_healthy }
+
+  api:
+    <<: *app
+    environment:
+      <<: *settings
+      TUPLEPROOF_WORKERS: 0
+    ports: ["${PORT:-8000}:8000"]
+    networks: [queue, public]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    <<: *app
+    command: [tupleproof, worker]
+    healthcheck: { disable: true }
+    environment:
+      <<: *settings
+      TUPLEPROOF_WORKERS: ${TUPLEPROOF_WORKERS:-2}
+    mem_limit: ${WORKER_CONTAINER_MEMORY:-3g}  # for all checks of one container together
+    networks: [queue, replay]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      replay: { condition: service_healthy }
+
+networks:
+  public:
+  queue: { internal: true }
+  replay: { internal: true }
+
+volumes:
+  queue:

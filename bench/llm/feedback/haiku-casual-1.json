@@ -1,0 +1,121 @@
+{
+ "never-ordered": {
+  "id": "never-ordered",
+  "goal": "Replace NOT IN with something that uses an index.",
+  "sql": "SELECT id, email FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)",
+  "your_rewrite": "SELECT c.id, c.email FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)",
+  "check_rewrite": {
+   "verdict": "different",
+   "summary": "Different: 2 rows of data are enough to make the answers disagree.",
+   "next_step": "Do not use this rewrite. Fix it using the counterexample, then check it again.",
+   "why": "NOT IN returns nothing once the list contains a NULL. orders.customer_id is NULL in one row. SQL cannot tell whether that unknown value equals the one being tested, so NOT IN is never true for any row. On this data the first query returns no rows and the second returns 1 row.",
+   "counterexample": {
+    "tables": {
+     "customers": [
+      {
+       "id": 1,
+       "email": "a"
+      }
+     ],
+     "orders": [
+      {
+       "customer_id": null
+      }
+     ]
+    },
+    "original_returns": [],
+    "rewrite_returns": [
+     [
+      1,
+      "a"
+     ]
+    ],
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ]
+   },
+   "safe_if": [
+    "orders.customer_id is never NULL (proven for up to 4 rows per table)"
+   ]
+  }
+ },
+ "monthly": {
+  "id": "monthly",
+  "goal": "Make this portable. DATE_TRUNC is not available in the new warehouse, EXTRACT is.",
+  "sql": "SELECT DATE_TRUNC('month', created_at) AS month, COUNT(*) AS n FROM orders WHERE created_at >= TIMESTAMP '2026-01-01 00:00:00' AND created_at < TIMESTAMP '2026-04-01 00:00:00' GROUP BY 1 ORDER BY 1",
+  "your_rewrite": "SELECT CAST(EXTRACT(MONTH FROM created_at) AS INTEGER) AS month, COUNT(*) AS n FROM orders WHERE created_at >= TIMESTAMP '2026-01-01 00:00:00' AND created_at < TIMESTAMP '2026-04-01 00:00:00' GROUP BY 1 ORDER BY 1",
+  "check_rewrite": {
+   "verdict": "different",
+   "summary": "Different: 1 row of data is enough to make the answers disagree.",
+   "next_step": "Do not use this rewrite. Fix it using the counterexample, then check it again.",
+   "why": "The queries ask different questions. On this data the first query returns 2026-01-01 00:00:00 and the second returns 1.",
+   "counterexample": {
+    "tables": {
+     "orders": [
+      {
+       "created_at": "2026-01-15 00:00:00"
+      }
+     ]
+    },
+    "original_returns": [
+     [
+      "2026-01-01 00:00:00",
+      1
+     ]
+    ],
+    "rewrite_returns": [
+     [
+      1,
+      1
+     ]
+    ],
+    "confirmed_on": [
+     "PostgreSQL 16.16"
+    ]
+   },
+   "caveats": [
+    "DuckDB cannot run the second query: Binder Error: column \"created_at\" must appear in the GROUP BY clause or must be part of an aggregate function.. Only PostgreSQL 16.16 was asked."
+   ]
+  }
+ },
+ "intersect": {
+  "id": "intersect",
+  "goal": "INTERSECT is slow here. Use a join or a semi-join.",
+  "sql": "SELECT customer_id FROM orders WHERE status = 'open' INTERSECT SELECT customer_id FROM orders WHERE status = 'returned'",
+  "your_rewrite": "SELECT DISTINCT o.customer_id FROM orders o WHERE o.status = 'open' AND EXISTS (SELECT 1 FROM orders r WHERE r.status = 'returned' AND r.customer_id = o.customer_id)",
+  "check_rewrite": {
+   "verdict": "different",
+   "summary": "Different: 2 rows of data are enough to make the answers disagree.",
+   "next_step": "Do not use this rewrite. Fix it using the counterexample, then check it again.",
+   "why": "INTERSECT treats two NULLs as equal, and = does not. orders.customer_id is NULL here. The first query uses INTERSECT, which matches NULL with NULL. A join or an = in the other query never does. IS NOT DISTINCT FROM would. On this data the first query returns 1 row and the second returns no rows.",
+   "counterexample": {
+    "tables": {
+     "orders": [
+      {
+       "customer_id": null,
+       "status": "open"
+      },
+      {
+       "customer_id": null,
+       "status": "returned"
+      }
+     ]
+    },
+    "original_returns": [
+     [
+      null
+     ]
+    ],
+    "rewrite_returns": [],
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ]
+   },
+   "safe_if": [
+    "orders.customer_id is never NULL (proven for up to 4 rows per table)"
+   ]
+  }
+ }
+}

@@ -1,0 +1,2396 @@
+{
+ "haiku-careful-1": {
+  "verdicts": {
+   "proven": 40
+  },
+  "tasks": [
+   {
+    "id": "never-ordered",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "order-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total-zero",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "items-and-payments",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "january",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "one-day",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "has-large-payment",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order-one",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "not-cancelled",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "or-to-union",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "emails",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "having-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "big-regions",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "share-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "revenue-by-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-products",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-this-year",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "customers-with-open",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "regions-with-orders",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "left-join-filter",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "open-per-customer",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "average-items",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "status-label",
+    "unchanged": true,
+    "verdict": "proven",
+    "bound": 0,
+    "ran_for_real": 25
+   },
+   {
+    "id": "is-discounted",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "second-price",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "cheapest-per-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "referrer-email",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "both-statuses",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "all-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "running-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "monthly",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "gross-net",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "intersect",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "except",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "union-dedupe",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "any-late",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "top-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "discount-average",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   }
+  ]
+ },
+ "haiku-careful-2": {
+  "verdicts": {
+   "proven": 40
+  },
+  "tasks": [
+   {
+    "id": "never-ordered",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "order-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total-zero",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "items-and-payments",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "january",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "one-day",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "has-large-payment",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order-one",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "not-cancelled",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "or-to-union",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "emails",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "having-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "big-regions",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "share-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "revenue-by-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-products",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-this-year",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "customers-with-open",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "regions-with-orders",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "left-join-filter",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "open-per-customer",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "average-items",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "status-label",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "is-discounted",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "second-price",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "cheapest-per-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "referrer-email",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "both-statuses",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "all-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "running-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "monthly",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "gross-net",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "intersect",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "except",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "union-dedupe",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "any-late",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "top-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "discount-average",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   }
+  ]
+ },
+ "haiku-casual-1": {
+  "verdicts": {
+   "different": 3,
+   "proven": 37
+  },
+  "tasks": [
+   {
+    "id": "never-ordered",
+    "unchanged": false,
+    "verdict": "different",
+    "bound": null,
+    "why": "NOT IN returns nothing once the list contains a NULL",
+    "trap": "not-in-null",
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "on_tie": false
+   },
+   {
+    "id": "order-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total-zero",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "items-and-payments",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "january",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "one-day",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "has-large-payment",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order-one",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "not-cancelled",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "or-to-union",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "emails",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "having-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "big-regions",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "share-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "revenue-by-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-products",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-this-year",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "customers-with-open",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "regions-with-orders",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "left-join-filter",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "open-per-customer",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "average-items",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "status-label",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "is-discounted",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "second-price",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "cheapest-per-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "referrer-email",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "both-statuses",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "all-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "running-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "monthly",
+    "unchanged": false,
+    "verdict": "different",
+    "bound": null,
+    "why": "The queries ask different questions",
+    "trap": null,
+    "confirmed_on": [
+     "PostgreSQL 16.16"
+    ],
+    "on_tie": false
+   },
+   {
+    "id": "gross-net",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 3,
+    "why": "the solver ran out of time.",
+    "ran_for_real": 25
+   },
+   {
+    "id": "intersect",
+    "unchanged": false,
+    "verdict": "different",
+    "bound": null,
+    "why": "INTERSECT treats two NULLs as equal, and = does not",
+    "trap": "null-set-operation",
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "on_tie": false
+   },
+   {
+    "id": "except",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "union-dedupe",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "any-late",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "top-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "discount-average",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   }
+  ]
+ },
+ "haiku-casual-2": {
+  "verdicts": {
+   "different": 2,
+   "proven": 38
+  },
+  "tasks": [
+   {
+    "id": "never-ordered",
+    "unchanged": false,
+    "verdict": "different",
+    "bound": null,
+    "why": "NOT IN returns nothing once the list contains a NULL",
+    "trap": "not-in-null",
+    "confirmed_on": [
+     "PostgreSQL 16.16",
+     "DuckDB 2.0.1"
+    ],
+    "on_tie": false
+   },
+   {
+    "id": "order-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total-zero",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "items-and-payments",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "january",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "one-day",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "has-large-payment",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order-one",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "not-cancelled",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "or-to-union",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "emails",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "having-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "big-regions",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "share-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "revenue-by-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-products",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-this-year",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "customers-with-open",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "regions-with-orders",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "left-join-filter",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "open-per-customer",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "average-items",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "status-label",
+    "unchanged": true,
+    "verdict": "proven",
+    "bound": 0,
+    "ran_for_real": 25
+   },
+   {
+    "id": "is-discounted",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "second-price",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "cheapest-per-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "referrer-email",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "both-statuses",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "all-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "running-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "monthly",
+    "unchanged": false,
+    "verdict": "different",
+    "bound": null,
+    "why": "The results have different shapes",
+    "trap": "column-count",
+    "confirmed_on": [],
+    "on_tie": false
+   },
+   {
+    "id": "gross-net",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "intersect",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "except",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "union-dedupe",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "any-late",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "top-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "discount-average",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   }
+  ]
+ },
+ "sonnet-careful-1": {
+  "verdicts": {
+   "proven": 40
+  },
+  "tasks": [
+   {
+    "id": "never-ordered",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "order-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total-zero",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "items-and-payments",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "january",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "one-day",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "has-large-payment",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order-one",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "not-cancelled",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "or-to-union",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "emails",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "having-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "big-regions",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "share-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "revenue-by-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-products",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-this-year",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "customers-with-open",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "regions-with-orders",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "left-join-filter",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "open-per-customer",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "average-items",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "status-label",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "is-discounted",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "second-price",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "cheapest-per-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "referrer-email",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "both-statuses",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "all-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "running-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "monthly",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "gross-net",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "intersect",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "except",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "union-dedupe",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "any-late",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "top-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "discount-average",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   }
+  ]
+ },
+ "sonnet-careful-2": {
+  "verdicts": {
+   "proven": 40
+  },
+  "tasks": [
+   {
+    "id": "never-ordered",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "order-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total-zero",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "items-and-payments",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "january",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "one-day",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "has-large-payment",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order-one",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "not-cancelled",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "or-to-union",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "emails",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "having-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "big-regions",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "share-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "revenue-by-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-products",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-this-year",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "customers-with-open",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "regions-with-orders",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "left-join-filter",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "open-per-customer",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "average-items",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "status-label",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "is-discounted",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "second-price",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "cheapest-per-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "referrer-email",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "both-statuses",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "all-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "running-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "monthly",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "gross-net",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "intersect",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "except",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "union-dedupe",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "any-late",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "top-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "discount-average",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   }
+  ]
+ },
+ "sonnet-casual-1": {
+  "verdicts": {
+   "proven": 40
+  },
+  "tasks": [
+   {
+    "id": "never-ordered",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "order-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total-zero",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "items-and-payments",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "january",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "one-day",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "has-large-payment",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order-one",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "not-cancelled",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "or-to-union",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "emails",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "having-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "big-regions",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "share-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "revenue-by-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-products",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-this-year",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "customers-with-open",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "regions-with-orders",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "left-join-filter",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "open-per-customer",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "average-items",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "status-label",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "is-discounted",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "second-price",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "cheapest-per-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "referrer-email",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "both-statuses",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "all-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "running-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "monthly",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "gross-net",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "intersect",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "except",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "union-dedupe",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "any-late",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "top-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "discount-average",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   }
+  ]
+ },
+ "sonnet-casual-2": {
+  "verdicts": {
+   "proven": 40
+  },
+  "tasks": [
+   {
+    "id": "never-ordered",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "order-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "paid-total-zero",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "items-and-payments",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "january",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "one-day",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "has-large-payment",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "latest-order-one",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "not-cancelled",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "or-to-union",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "emails",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "having-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "big-regions",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "share-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "revenue-by-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-products",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "unsold-this-year",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "customers-with-open",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "regions-with-orders",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "left-join-filter",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "open-per-customer",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "average-items",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "status-label",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "is-discounted",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "second-price",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "cheapest-per-category",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "referrer-email",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "both-statuses",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "all-shipped",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "running-count",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "monthly",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "gross-net",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "intersect",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "except",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "union-dedupe",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "any-late",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "top-region",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "discount-average",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   }
+  ]
+ },
+ "haiku-casual-1-second-try": {
+  "verdicts": {
+   "proven": 3
+  },
+  "tasks": [
+   {
+    "id": "never-ordered",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "monthly",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "intersect",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   }
+  ]
+ },
+ "haiku-casual-2-second-try": {
+  "verdicts": {
+   "proven": 1,
+   "different": 1
+  },
+  "tasks": [
+   {
+    "id": "never-ordered",
+    "unchanged": false,
+    "verdict": "proven",
+    "bound": 4,
+    "ran_for_real": 25
+   },
+   {
+    "id": "monthly",
+    "unchanged": false,
+    "verdict": "different",
+    "bound": null,
+    "why": "The queries ask different questions",
+    "trap": null,
+    "confirmed_on": [
+     "PostgreSQL 16.16"
+    ],
+    "on_tie": false
+   }
+  ]
+ },
+ "haiku-casual-2-third-try": {
+  "verdicts": {
+   "tested": 1
+  },
+  "tasks": [
+   {
+    "id": "monthly",
+    "unchanged": false,
+    "verdict": "tested",
+    "bound": null,
+    "why": "the answer depends on what CAST AS TIMESTAMP and CAST AS VARCHAR and CONCAT return, which the prover treats as a black box."
+   }
+  ]
+ }
+}

@@ -1,0 +1,489 @@
+[
+ {
+  "project": "GitLab",
+  "dialect": "postgres",
+  "repository": "gitlabhq/gitlabhq",
+  "commit": "d7b9a6176ab4e279465ba3ee09922cde2b74de47",
+  "files": [
+   "db/structure.sql"
+  ],
+  "bytes": 2973370,
+  "tables": 1472,
+  "tables_read": 1472,
+  "columns": 14867,
+  "columns_refused": 1119,
+  "rules_right": {
+   "check": 2257,
+   "columns": 1472,
+   "foreign key": 1893,
+   "holds": 13748,
+   "key": 2357,
+   "not null": 9292
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 461
+ },
+ {
+  "project": "OpenStreetMap",
+  "dialect": "postgres",
+  "repository": "openstreetmap/openstreetmap-website",
+  "commit": "0f3f838dc66e3a91899a37b4905b2311d0a55c94",
+  "files": [
+   "db/structure.sql"
+  ],
+  "bytes": 100405,
+  "tables": 56,
+  "tables_read": 56,
+  "columns": 381,
+  "columns_refused": 5,
+  "rules_right": {
+   "columns": 56,
+   "foreign key": 64,
+   "holds": 376,
+   "key": 68,
+   "not null": 294
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "MusicBrainz",
+  "dialect": "postgres",
+  "repository": "metabrainz/musicbrainz-server",
+  "commit": "4ce1fbd44e5c35a605a66fb9063833d5cff817b7",
+  "files": [
+   "admin/sql/CreateTypes.sql",
+   "admin/sql/CreateTables.sql",
+   "admin/sql/CreateFunctions.sql",
+   "admin/sql/CreatePrimaryKeys.sql",
+   "admin/sql/CreateFKConstraints.sql",
+   "admin/sql/CreateConstraints.sql",
+   "admin/sql/CreateIndexes.sql"
+  ],
+  "bytes": 470994,
+  "tables": 375,
+  "tables_read": 371,
+  "columns": 2438,
+  "columns_refused": 9,
+  "rules_right": {
+   "check": 402,
+   "columns": 371,
+   "foreign key": 764,
+   "holds": 2429,
+   "key": 569,
+   "not null": 1829
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 261
+ },
+ {
+  "project": "MediaWiki",
+  "dialect": "postgres",
+  "repository": "wikimedia/mediawiki",
+  "commit": "9d8a2c8d2ff54323bd44ee8475bbbd2b5c8430b6",
+  "files": [
+   "sql/postgres/tables-generated.sql"
+  ],
+  "bytes": 27120,
+  "tables": 66,
+  "tables_read": 66,
+  "columns": 400,
+  "columns_refused": 0,
+  "rules_right": {
+   "columns": 66,
+   "holds": 400,
+   "key": 84,
+   "not null": 321
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "MediaWiki",
+  "dialect": "mysql",
+  "repository": "wikimedia/mediawiki",
+  "commit": "9d8a2c8d2ff54323bd44ee8475bbbd2b5c8430b6",
+  "files": [
+   "sql/mysql/tables-generated.sql"
+  ],
+  "bytes": 29960,
+  "tables": 66,
+  "tables_read": 66,
+  "columns": 400,
+  "columns_refused": 160,
+  "rules_right": {
+   "columns": 66,
+   "holds": 240,
+   "key": 85,
+   "not null": 199
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "MediaWiki",
+  "dialect": "sqlite",
+  "repository": "wikimedia/mediawiki",
+  "commit": "9d8a2c8d2ff54323bd44ee8475bbbd2b5c8430b6",
+  "files": [
+   "sql/sqlite/tables-generated.sql"
+  ],
+  "bytes": 29215,
+  "tables": 66,
+  "tables_read": 66,
+  "columns": 400,
+  "columns_refused": 160,
+  "rules_right": {
+   "columns": 66,
+   "holds": 240,
+   "key": 85,
+   "not null": 199
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "DolphinScheduler",
+  "dialect": "postgres",
+  "repository": "apache/dolphinscheduler",
+  "commit": "dc93c3296686dc9cdb0c78a73380eeb202864b4c",
+  "files": [
+   "dolphinscheduler-dao/src/main/resources/sql/dolphinscheduler_postgresql.sql"
+  ],
+  "bytes": 51233,
+  "tables": 66,
+  "tables_read": 66,
+  "columns": 632,
+  "columns_refused": 4,
+  "rules_right": {
+   "columns": 66,
+   "holds": 628,
+   "key": 99,
+   "not null": 235
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "DolphinScheduler",
+  "dialect": "mysql",
+  "repository": "apache/dolphinscheduler",
+  "commit": "dc93c3296686dc9cdb0c78a73380eeb202864b4c",
+  "files": [
+   "dolphinscheduler-dao/src/main/resources/sql/dolphinscheduler_mysql.sql"
+  ],
+  "bytes": 70954,
+  "tables": 66,
+  "tables_read": 66,
+  "columns": 630,
+  "columns_refused": 188,
+  "rules_right": {
+   "columns": 66,
+   "foreign key": 5,
+   "holds": 442,
+   "key": 101,
+   "not null": 202
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "Roundcube",
+  "dialect": "postgres",
+  "repository": "roundcube/roundcubemail",
+  "commit": "0e94e9970215444ebb21269f1199ad9371e1ce2b",
+  "files": [
+   "SQL/postgres.initial.sql"
+  ],
+  "bytes": 10477,
+  "tables": 18,
+  "tables_read": 18,
+  "columns": 99,
+  "columns_refused": 0,
+  "rules_right": {
+   "columns": 18,
+   "foreign key": 14,
+   "holds": 99,
+   "key": 22,
+   "not null": 81
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "Roundcube",
+  "dialect": "mysql",
+  "repository": "roundcube/roundcubemail",
+  "commit": "0e94e9970215444ebb21269f1199ad9371e1ce2b",
+  "files": [
+   "SQL/mysql.initial.sql"
+  ],
+  "bytes": 10227,
+  "tables": 18,
+  "tables_read": 18,
+  "columns": 100,
+  "columns_refused": 6,
+  "rules_right": {
+   "columns": 18,
+   "foreign key": 14,
+   "holds": 94,
+   "key": 23,
+   "not null": 78
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "Roundcube",
+  "dialect": "sqlite",
+  "repository": "roundcube/roundcubemail",
+  "commit": "0e94e9970215444ebb21269f1199ad9371e1ce2b",
+  "files": [
+   "SQL/sqlite.initial.sql"
+  ],
+  "bytes": 7558,
+  "tables": 18,
+  "tables_read": 18,
+  "columns": 99,
+  "columns_refused": 0,
+  "rules_right": {
+   "columns": 18,
+   "foreign key": 14,
+   "holds": 99,
+   "key": 22,
+   "not null": 87
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "Quartz",
+  "dialect": "postgres",
+  "repository": "quartz-scheduler/quartz",
+  "commit": "25e4884408db5b862a86e202f0a526abb0f696aa",
+  "files": [
+   "quartz/src/main/resources/org/quartz/impl/jdbcjobstore/tables_postgres.sql"
+  ],
+  "bytes": 7205,
+  "tables": 11,
+  "tables_read": 11,
+  "columns": 79,
+  "columns_refused": 4,
+  "rules_right": {
+   "columns": 11,
+   "foreign key": 5,
+   "holds": 75,
+   "key": 11,
+   "not null": 51
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "Quartz",
+  "dialect": "mysql",
+  "repository": "quartz-scheduler/quartz",
+  "commit": "25e4884408db5b862a86e202f0a526abb0f696aa",
+  "files": [
+   "quartz/src/main/resources/org/quartz/impl/jdbcjobstore/tables_mysql_innodb.sql"
+  ],
+  "bytes": 6860,
+  "tables": 11,
+  "tables_read": 11,
+  "columns": 79,
+  "columns_refused": 4,
+  "rules_right": {
+   "columns": 11,
+   "foreign key": 5,
+   "holds": 75,
+   "key": 11,
+   "not null": 51
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "Pagila",
+  "dialect": "postgres",
+  "repository": "devrimgunduz/pagila",
+  "commit": "6ea53f812254c91a602f61c0ef62beca3fa676b1",
+  "files": [
+   "pagila-schema.sql"
+  ],
+  "bytes": 89841,
+  "tables": 69,
+  "tables_read": 69,
+  "columns": 461,
+  "columns_refused": 1,
+  "rules_right": {
+   "columns": 69,
+   "foreign key": 31,
+   "holds": 460,
+   "key": 19,
+   "not null": 452
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 110
+ },
+ {
+  "project": "Sakila",
+  "dialect": "mysql",
+  "repository": "jOOQ/sakila",
+  "commit": "e089a5b1ec9af0df7a9c6a5d47d49fa1736a4e84",
+  "files": [
+   "mysql-sakila-db/mysql-sakila-schema.sql"
+  ],
+  "bytes": 23088,
+  "tables": 16,
+  "tables_read": 16,
+  "columns": 89,
+  "columns_refused": 3,
+  "rules_right": {
+   "columns": 16,
+   "foreign key": 22,
+   "holds": 86,
+   "key": 18,
+   "not null": 72
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "Sakila",
+  "dialect": "sqlite",
+  "repository": "jOOQ/sakila",
+  "commit": "e089a5b1ec9af0df7a9c6a5d47d49fa1736a4e84",
+  "files": [
+   "sqlite-sakila-db/sqlite-sakila-schema.sql"
+  ],
+  "bytes": 17860,
+  "tables": 16,
+  "tables_read": 16,
+  "columns": 89,
+  "columns_refused": 3,
+  "rules_right": {
+   "columns": 16,
+   "foreign key": 22,
+   "holds": 86,
+   "key": 17,
+   "not null": 73
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "Chinook",
+  "dialect": "postgres",
+  "repository": "lerocha/chinook-database",
+  "commit": "7f67772503d71ba90f19283c38e93923addb43fa",
+  "files": [
+   "ChinookDatabase/DataSources/Chinook_PostgreSql.sql"
+  ],
+  "bytes": 600200,
+  "tables": 11,
+  "tables_read": 11,
+  "columns": 64,
+  "columns_refused": 0,
+  "rules_right": {
+   "columns": 11,
+   "foreign key": 11,
+   "holds": 64,
+   "key": 11,
+   "not null": 30
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "Chinook",
+  "dialect": "mysql",
+  "repository": "lerocha/chinook-database",
+  "commit": "7f67772503d71ba90f19283c38e93923addb43fa",
+  "files": [
+   "ChinookDatabase/DataSources/Chinook_MySql.sql"
+  ],
+  "bytes": 600574,
+  "tables": 11,
+  "tables_read": 11,
+  "columns": 64,
+  "columns_refused": 0,
+  "rules_right": {
+   "columns": 11,
+   "foreign key": 11,
+   "holds": 64,
+   "key": 11,
+   "not null": 30
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "Chinook",
+  "dialect": "sqlite",
+  "repository": "lerocha/chinook-database",
+  "commit": "7f67772503d71ba90f19283c38e93923addb43fa",
+  "files": [
+   "ChinookDatabase/DataSources/Chinook_Sqlite.sql"
+  ],
+  "bytes": 595545,
+  "tables": 11,
+  "tables_read": 11,
+  "columns": 64,
+  "columns_refused": 0,
+  "rules_right": {
+   "columns": 11,
+   "foreign key": 11,
+   "holds": 64,
+   "key": 11,
+   "not null": 30
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "Northwind",
+  "dialect": "postgres",
+  "repository": "pthom/northwind_psql",
+  "commit": "cd0ef28d66369fbe177778e604e4be0f153c9e5c",
+  "files": [
+   "northwind.sql"
+  ],
+  "bytes": 349810,
+  "tables": 14,
+  "tables_read": 14,
+  "columns": 92,
+  "columns_refused": 2,
+  "rules_right": {
+   "columns": 14,
+   "foreign key": 13,
+   "holds": 90,
+   "key": 14,
+   "not null": 31
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ },
+ {
+  "project": "Employees",
+  "dialect": "mysql",
+  "repository": "datacharmer/test_db",
+  "commit": "56a76a99ec409d70764319a97fa426f7ecaa1ffe",
+  "files": [
+   "employees.sql"
+  ],
+  "bytes": 4193,
+  "tables": 6,
+  "tables_read": 6,
+  "columns": 24,
+  "columns_refused": 0,
+  "rules_right": {
+   "columns": 6,
+   "foreign key": 6,
+   "holds": 24,
+   "key": 7,
+   "not null": 23
+  },
+  "rules_wrong": 0,
+  "rules_left_out": 0
+ }
+]

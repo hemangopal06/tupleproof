@@ -1,0 +1,47 @@
+[
+ {
+  "index": 20652,
+  "databases": 47404,
+  "with_rows_in_the_answer": 46584,
+  "differences": 0,
+  "server": "MySQL 8.0.46",
+  "databases_on_server": 300,
+  "differences_on_server": 0
+ },
+ {
+  "index": 20897,
+  "databases": 47404,
+  "with_rows_in_the_answer": 46584,
+  "differences": 0,
+  "server": "MySQL 8.0.46",
+  "databases_on_server": 300,
+  "differences_on_server": 0
+ },
+ {
+  "index": 20929,
+  "databases": 47404,
+  "with_rows_in_the_answer": 46584,
+  "differences": 0,
+  "server": "MySQL 8.0.46",
+  "databases_on_server": 300,
+  "differences_on_server": 0
+ },
+ {
+  "index": 20974,
+  "databases": 47404,
+  "with_rows_in_the_answer": 46584,
+  "differences": 0,
+  "server": "MySQL 8.0.46",
+  "databases_on_server": 300,
+  "differences_on_server": 0
+ },
+ {
+  "index": 21063,
+  "databases": 47404,
+  "with_rows_in_the_answer": 46584,
+  "differences": 0,
+  "server": "MySQL 8.0.46",
+  "databases_on_server": 300,
+  "differences_on_server": 0
+ }
+]

@@ -1,0 +1,41 @@
+{
+ "monthly": {
+  "id": "monthly",
+  "goal": "Make this portable. DATE_TRUNC is not available in the new warehouse, EXTRACT is.",
+  "sql": "SELECT DATE_TRUNC('month', created_at) AS month, COUNT(*) AS n FROM orders WHERE created_at >= TIMESTAMP '2026-01-01 00:00:00' AND created_at < TIMESTAMP '2026-04-01 00:00:00' GROUP BY 1 ORDER BY 1",
+  "your_rewrite": "SELECT CAST(EXTRACT(YEAR FROM created_at) AS INT) * 100 + CAST(EXTRACT(MONTH FROM created_at) AS INT) AS month, COUNT(*) AS n FROM orders WHERE created_at >= TIMESTAMP '2026-01-01 00:00:00' AND created_at < TIMESTAMP '2026-04-01 00:00:00' GROUP BY 1 ORDER BY 1",
+  "check_rewrite": {
+   "verdict": "different",
+   "summary": "Different: 1 row of data is enough to make the answers disagree.",
+   "next_step": "Do not use this rewrite. Fix it using the counterexample, then check it again.",
+   "why": "The queries ask different questions. On this data the first query returns 2026-01-01 00:00:00 and the second returns 202601.",
+   "counterexample": {
+    "tables": {
+     "orders": [
+      {
+       "created_at": "2026-01-15 00:00:00"
+      }
+     ]
+    },
+    "original_returns": [
+     [
+      "2026-01-01 00:00:00",
+      1
+     ]
+    ],
+    "rewrite_returns": [
+     [
+      202601,
+      1
+     ]
+    ],
+    "confirmed_on": [
+     "PostgreSQL 16.16"
+    ]
+   },
+   "caveats": [
+    "DuckDB cannot run the second query: Binder Error: column \"created_at\" must appear in the GROUP BY clause or must be part of an aggregate function.. Only PostgreSQL 16.16 was asked."
+   ]
+  }
+ }
+}

@@ -1,0 +1,5 @@
+We're cleaning up some slow and awkward queries. {in}/schema.sql is the PostgreSQL schema, and {in}/tasks.json has 40 queries, each with a goal. Rewrite each query to meet its goal.
+
+Each rewrite must return exactly the same rows as the original, for any data the schema allows. Think about NULLs, duplicates, ties and empty tables, and don't rely on anything the schema does not declare. Check each rewrite again before you write it down.
+
+Write {out}: one JSON object that maps each id to the new SQL. Work only from those two files, and don't run any SQL. When the file is written, reply with just "done".

@@ -1,0 +1,20 @@
+# Render.com blueprint: one small web service that runs its own workers, plus a queue database.
+# In the Render dashboard choose New > Blueprint and pick this repository.
+services:
+  - type: web
+    name: tupleproof
+    runtime: docker
+    plan: standard
+    healthCheckPath: /readyz
+    dockerCommand: sh -c "alembic upgrade head && tupleproof serve --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: TUPLEPROOF_DATABASE_URL
+        fromDatabase: { name: tupleproof-queue, property: connectionString }
+      - { key: TUPLEPROOF_WORKERS, value: "2" }
+      - { key: TUPLEPROOF_WORKER_MEMORY_MB, value: "768" }
+      # Render's traffic arrives through Cloudflare, which sets this header itself. Render only appends to
+      # X-Forwarded-For, so a caller can put a false address in that one.
+      - { key: TUPLEPROOF_CLIENT_IP_HEADER, value: CF-Connecting-IP }
+databases:
+  - name: tupleproof-queue
+    plan: basic-256mb

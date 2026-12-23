@@ -1,0 +1,18 @@
+{
+ "leetcode": {
+  "read alike": 23230,
+  "refused by the database": 30,
+  "refused here": 776,
+  "read differently": 14
+ },
+ "calcite": {
+  "read alike": 694,
+  "refused here": 27,
+  "refused by the database": 20
+ },
+ "literature": {
+  "read alike": 99,
+  "refused by the database": 9,
+  "refused here": 18
+ }
+}

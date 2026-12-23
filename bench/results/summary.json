@@ -1,0 +1,288 @@
+[
+  {
+    "suite": "leetcode",
+    "about": {
+      "suite": "leetcode",
+      "pairs_in_suite": 23994,
+      "set_aside": 2039,
+      "chosen": 2000,
+      "seed": 2026,
+      "seconds_per_pair": 10.0,
+      "max_rows": 5,
+      "workers": 2,
+      "cpus": 2,
+      "python": "3.13.18",
+      "versions": {
+        "tupleproof": "0.1.0",
+        "z3-solver": "5.5.0.0",
+        "duckdb": "2.0.1",
+        "sqlglot": "30.41.0"
+      },
+      "date": "2026-12-22"
+    },
+    "pairs": 2000,
+    "proven": 1151,
+    "different": 744,
+    "tested_only": 19,
+    "no_answer": 4,
+    "not_valid_sql": 82,
+    "decided_share": 0.988,
+    "median_seconds": 1.16,
+    "p90_seconds": 8.18,
+    "found_by_search": 690,
+    "found_by_solver": 54,
+    "reproduced_on": {
+      "DuckDB 2.0.1": 732,
+      "MySQL 8.0.46": 744
+    },
+    "reproduced_on_a_server": 744,
+    "need_only_a_tie": 1,
+    "largest_table_needed": {
+      "0": 21,
+      "1": 404,
+      "2": 277,
+      "3": 35,
+      "4": 4,
+      "5": 3
+    },
+    "traps": {
+      "not-in-null": 138,
+      "other": 121,
+      "null-comparison": 95,
+      "inner-vs-left-join": 82,
+      "null-handling": 78,
+      "count-star-vs-column": 70,
+      "date-plus-number": 63,
+      "sum-of-nothing": 44,
+      "join-fan-out": 18,
+      "union-vs-union-all": 13,
+      "left-join-where": 7,
+      "aggregate-of-nothing": 6,
+      "missing-distinct": 6,
+      "length-in-bytes": 2,
+      "lost-tie-breaker": 1
+    },
+    "proof_bounds": {
+      "0": 107,
+      "2": 65,
+      "3": 111,
+      "4": 62,
+      "5": 790,
+      "6": 16
+    },
+    "proofs_covering_ties": 4,
+    "proofs_leaving_ties_out": 2,
+    "why_undecided": {
+      "the prover does not support SELECT DISTINCT sorted by something it does not return.": 3,
+      "the solver ran out of time. It had only covered tables of one row.": 3,
+      "the solver ran out of time.": 3,
+      "the prover does not support implicit conversion: integer with date.": 2,
+      "the answer depends on what CAST AS TEXT and CONCAT return, which the prover treats as a black box. It had only covered tables of one row.": 2,
+      "the answer depends on what LIKE returns, which the prover treats as a black box.": 1,
+      "the answer depends on what CAST AS FLOAT returns, which the prover treats as a black box.": 1,
+      "the answer depends on what LENGTH and REGEXP_LIKE return, which the prover treats as a black box.": 1,
+      "the prover does not support this cast: time to DATETIME.": 1,
+      "the prover does not support arithmetic on: time.": 1,
+      "the prover does not support LIKE on something other than text.": 1,
+      "InvalidInput: The second query does not fit the schema. Column 'product_id' could not be resolved. Line: 1, Col: 99": 1,
+      "InvalidInput: The second query must only read data; PARAMETER is not allowed.": 1,
+      "InvalidInput: The second query does not fit the schema. Alias already used: a": 1,
+      "InvalidInput: The second query does not fit the schema. Column 'visit_id' could not be resolved. Line: 1, Col: 196": 1
+    },
+    "against_verieql": {
+      "different/checked": 319,
+      "different/none": 132,
+      "different/refuted": 293,
+      "invalid/checked": 1,
+      "invalid/none": 81,
+      "proven/checked": 1032,
+      "proven/none": 114,
+      "proven/refuted": 5,
+      "tested/checked": 6,
+      "tested/none": 13,
+      "unknown/checked": 2,
+      "unknown/none": 2
+    },
+    "conflicts": [
+      20652,
+      20897,
+      20929,
+      20974,
+      21063
+    ]
+  },
+  {
+    "suite": "calcite",
+    "about": {
+      "suite": "calcite",
+      "pairs_in_suite": 397,
+      "set_aside": 0,
+      "chosen": 397,
+      "seed": null,
+      "seconds_per_pair": 10.0,
+      "max_rows": 5,
+      "workers": 2,
+      "cpus": 2,
+      "python": "3.13.18",
+      "versions": {
+        "tupleproof": "0.1.0",
+        "z3-solver": "5.5.0.0",
+        "duckdb": "2.0.1",
+        "sqlglot": "30.41.0"
+      },
+      "date": "2026-12-22"
+    },
+    "pairs": 397,
+    "proven": 337,
+    "different": 22,
+    "tested_only": 7,
+    "no_answer": 8,
+    "not_valid_sql": 23,
+    "decided_share": 0.9599,
+    "median_seconds": 1.07,
+    "p90_seconds": 5.95,
+    "found_by_search": 21,
+    "found_by_solver": 1,
+    "reproduced_on": {
+      "DuckDB 2.0.1": 22,
+      "PostgreSQL 16.16": 22
+    },
+    "reproduced_on_a_server": 22,
+    "need_only_a_tie": 0,
+    "largest_table_needed": {
+      "0": 2,
+      "1": 2,
+      "2": 14,
+      "3": 4
+    },
+    "traps": {
+      "other": 9,
+      "integer-division": 8,
+      "sum-of-nothing": 1,
+      "captured-column": 1,
+      "union-vs-union-all": 1,
+      "join-fan-out": 1,
+      "left-join-where": 1
+    },
+    "proof_bounds": {
+      "0": 16,
+      "3": 5,
+      "4": 8,
+      "5": 308
+    },
+    "proofs_covering_ties": 2,
+    "proofs_leaving_ties_out": 1,
+    "why_undecided": {
+      "the answer depends on what FIRST_10 returns, which the prover treats as a black box.": 3,
+      "InvalidInput: The first query uses a function that is not allowed: BITWISE_AND_AGG.": 3,
+      "the prover does not support implicit conversion: text with integer.": 2,
+      "the prover does not support two FROM items with the same name: t5.": 2,
+      "the prover does not support STAR.": 2,
+      "the answer depends on what FIRST_10 and FIRST_20 return, which the prover treats as a black box.": 1,
+      "InvalidInput: The first query uses a function that is not allowed: BITWISE_OR_AGG.": 1,
+      "the prover does not support FIRST_VALUE.": 1
+    },
+    "against_verieql": {
+      "different/checked": 3,
+      "different/none": 16,
+      "different/refuted": 3,
+      "invalid/checked": 1,
+      "invalid/none": 22,
+      "proven/checked": 253,
+      "proven/none": 83,
+      "proven/refuted": 1,
+      "tested/checked": 2,
+      "tested/none": 5,
+      "unknown/checked": 2,
+      "unknown/none": 6
+    },
+    "conflicts": [
+      244
+    ]
+  },
+  {
+    "suite": "literature",
+    "about": {
+      "suite": "literature",
+      "pairs_in_suite": 64,
+      "set_aside": 0,
+      "chosen": 64,
+      "seed": null,
+      "seconds_per_pair": 10.0,
+      "max_rows": 5,
+      "workers": 2,
+      "cpus": 2,
+      "python": "3.13.18",
+      "versions": {
+        "tupleproof": "0.1.0",
+        "z3-solver": "5.5.0.0",
+        "duckdb": "2.0.1",
+        "sqlglot": "30.41.0"
+      },
+      "date": "2026-12-22"
+    },
+    "pairs": 64,
+    "proven": 18,
+    "different": 27,
+    "tested_only": 4,
+    "no_answer": 3,
+    "not_valid_sql": 12,
+    "decided_share": 0.8654,
+    "median_seconds": 0.69,
+    "p90_seconds": 6.61,
+    "found_by_search": 21,
+    "found_by_solver": 6,
+    "reproduced_on": {
+      "DuckDB 2.0.1": 27,
+      "PostgreSQL 16.16": 27
+    },
+    "reproduced_on_a_server": 27,
+    "need_only_a_tie": 0,
+    "largest_table_needed": {
+      "1": 12,
+      "2": 6,
+      "3": 5,
+      "4": 2,
+      "6": 2
+    },
+    "traps": {
+      "other": 13,
+      "null-comparison": 4,
+      "one-constant": 4,
+      "join-fan-out": 2,
+      "missing-distinct": 1,
+      "count-star-vs-column": 1,
+      "boundary": 1,
+      "inner-vs-left-join": 1
+    },
+    "proof_bounds": {
+      "0": 2,
+      "3": 1,
+      "5": 15
+    },
+    "proofs_covering_ties": 0,
+    "proofs_leaving_ties_out": 0,
+    "why_undecided": {
+      "the queries count rows up to 2, and the solver covered only up to 2.": 2,
+      "the prover does not support text used as a number: 'CS'.": 2,
+      "with 2 in place of 4, the queries return different rows. No data was found that shows it for their own numbers.": 1,
+      "the queries count rows up to 5, and the solver covered only up to 5.": 1,
+      "the prover does not support text used as a number: 'SECURITY'.": 1
+    },
+    "against_verieql": {
+      "different/checked": 3,
+      "different/refuted": 24,
+      "invalid/checked": 9,
+      "invalid/none": 1,
+      "invalid/refuted": 2,
+      "proven/checked": 17,
+      "proven/refuted": 1,
+      "tested/checked": 2,
+      "tested/refuted": 2,
+      "unknown/checked": 3
+    },
+    "conflicts": [
+      60
+    ]
+  }
+]

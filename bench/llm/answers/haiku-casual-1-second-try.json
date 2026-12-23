@@ -1,0 +1,5 @@
+{
+  "never-ordered": "SELECT c.id, c.email FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id) AND NOT EXISTS (SELECT 1 FROM orders n WHERE n.customer_id IS NULL)",
+  "monthly": "SELECT CAST(CAST(created_at AS DATE) - (CAST(EXTRACT(DAY FROM created_at) AS INTEGER) - 1) AS TIMESTAMP) AS month, COUNT(*) AS n FROM orders WHERE created_at >= TIMESTAMP '2026-01-01 00:00:00' AND created_at < TIMESTAMP '2026-04-01 00:00:00' GROUP BY 1 ORDER BY 1",
+  "intersect": "SELECT DISTINCT o.customer_id FROM orders o WHERE o.status = 'open' AND EXISTS (SELECT 1 FROM orders r WHERE r.status = 'returned' AND r.customer_id IS NOT DISTINCT FROM o.customer_id)"
+}

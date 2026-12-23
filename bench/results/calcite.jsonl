@@ -1,0 +1,398 @@
+{"about": {"suite": "calcite", "pairs_in_suite": 397, "set_aside": 0, "chosen": 397, "seed": null, "seconds_per_pair": 10.0, "max_rows": 5, "workers": 2, "cpus": 2, "python": "3.13.18", "versions": {"tupleproof": "0.1.0", "z3-solver": "5.5.0.0", "duckdb": "2.0.1", "sqlglot": "30.41.0"}, "date": "2026-12-22"}}
+{"suite": "calcite", "index": 0, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.25}
+{"suite": "calcite", "index": 1, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.636}
+{"suite": "calcite", "index": 3, "verdict": "proven", "reason": null, "tested": 2000, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.14}
+{"suite": "calcite", "index": 4, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.755}
+{"suite": "calcite", "index": 5, "verdict": "proven", "reason": null, "tested": 2000, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.181}
+{"suite": "calcite", "index": 2, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.999}
+{"suite": "calcite", "index": 6, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.655}
+{"suite": "calcite", "index": 8, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.217}
+{"suite": "calcite", "index": 7, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": true, "ties_excluded": false, "seconds": 1.812}
+{"suite": "calcite", "index": 9, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.88}
+{"suite": "calcite", "index": 10, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.856}
+{"suite": "calcite", "index": 11, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.673}
+{"suite": "calcite", "index": 12, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [0], "trap": "sum-of-nothing", "seconds": 0.398, "data": ""}
+{"suite": "calcite", "index": 14, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.351}
+{"suite": "calcite", "index": 15, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.339}
+{"suite": "calcite", "index": 13, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.336}
+{"suite": "calcite", "index": 17, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.467}
+{"suite": "calcite", "index": 18, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.109}
+{"suite": "calcite", "index": 19, "verdict": "proven", "reason": null, "tested": 2000, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.164}
+{"suite": "calcite", "index": 16, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.113}
+{"suite": "calcite", "index": 20, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.167}
+{"suite": "calcite", "index": 21, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.487}
+{"suite": "calcite", "index": 23, "verdict": "proven", "reason": null, "tested": 2000, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.147}
+{"suite": "calcite", "index": 24, "verdict": "invalid", "reason": "InvalidInput: The first query does not fit the schema. Unknown column: _f0", "seconds": 0.004}
+{"suite": "calcite", "index": 25, "verdict": "proven", "reason": null, "tested": 2000, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.14}
+{"suite": "calcite", "index": 22, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [2], "trap": "captured-column", "seconds": 0.585, "data": "INSERT INTO emp (empno, ename, job, mgr, hiredate, sal, comm, deptno, slacker) VALUES\n  (1, 'a', 'a', 1, DATE '2024-01-01', 1, 1, 1, TRUE),\n  (2, 'a', 'b', 1, DATE '2024-01-01', 34, 1, 1, TRUE);"}
+{"suite": "calcite", "index": 27, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.527}
+{"suite": "calcite", "index": 26, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.319}
+{"suite": "calcite", "index": 29, "verdict": "proven", "reason": null, "tested": 2000, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.119}
+{"suite": "calcite", "index": 28, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.982}
+{"suite": "calcite", "index": 30, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.629}
+{"suite": "calcite", "index": 32, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.329}
+{"suite": "calcite", "index": 33, "verdict": "invalid", "reason": "InvalidInput: PostgreSQL 16.16 does not accept the first query as it is written: function count(character varying, character varying) does not exist", "seconds": 1.087}
+{"suite": "calcite", "index": 34, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.937}
+{"suite": "calcite", "index": 35, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.637}
+{"suite": "calcite", "index": 36, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.478}
+{"suite": "calcite", "index": 37, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.819}
+{"suite": "calcite", "index": 38, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.387}
+{"suite": "calcite", "index": 39, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.701}
+{"suite": "calcite", "index": 40, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.054}
+{"suite": "calcite", "index": 31, "verdict": "proven", "reason": "Out of time while building the formula.", "tested": 155, "bound": 4, "ties_covered": false, "ties_excluded": false, "seconds": 9.707}
+{"suite": "calcite", "index": 41, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.509}
+{"suite": "calcite", "index": 42, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.806}
+{"suite": "calcite", "index": 44, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.608}
+{"suite": "calcite", "index": 45, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.158}
+{"suite": "calcite", "index": 46, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.791}
+{"suite": "calcite", "index": 43, "verdict": "tested", "reason": "the answer depends on what FIRST_10 and FIRST_20 return, which the prover treats as a black box.", "tested": 59381, "seconds": 10.367}
+{"suite": "calcite", "index": 48, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.315}
+{"suite": "calcite", "index": 47, "verdict": "proven", "reason": "the solver ran out of time.", "tested": 2400, "bound": 4, "ties_covered": false, "ties_excluded": false, "seconds": 8.213}
+{"suite": "calcite", "index": 49, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.265}
+{"suite": "calcite", "index": 51, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.308}
+{"suite": "calcite", "index": 52, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.163}
+{"suite": "calcite", "index": 53, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [2], "trap": "integer-division", "seconds": 0.553, "data": "INSERT INTO dept (deptno, name) VALUES\n  (2, 'a'),\n  (1, 'a');"}
+{"suite": "calcite", "index": 54, "verdict": "invalid", "reason": "InvalidInput: The second query uses * where a single value is needed.", "seconds": 0.022}
+{"suite": "calcite", "index": 50, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 5.891}
+{"suite": "calcite", "index": 56, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.762}
+{"suite": "calcite", "index": 55, "verdict": "proven", "reason": "Out of time while building the formula.", "tested": 2400, "bound": 3, "ties_covered": false, "ties_excluded": false, "seconds": 9.254}
+{"suite": "calcite", "index": 58, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.487}
+{"suite": "calcite", "index": 59, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.413}
+{"suite": "calcite", "index": 57, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.795}
+{"suite": "calcite", "index": 61, "verdict": "unknown", "reason": "InvalidInput: The first query uses a function that is not allowed: BITWISE_AND_AGG.", "seconds": 0.002}
+{"suite": "calcite", "index": 62, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.74}
+{"suite": "calcite", "index": 63, "verdict": "proven", "reason": null, "tested": 2000, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.11}
+{"suite": "calcite", "index": 60, "verdict": "proven", "reason": null, "tested": 240, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.854}
+{"suite": "calcite", "index": 64, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.392}
+{"suite": "calcite", "index": 65, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.712}
+{"suite": "calcite", "index": 67, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.352}
+{"suite": "calcite", "index": 66, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.078}
+{"suite": "calcite", "index": 68, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.304}
+{"suite": "calcite", "index": 70, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.118}
+{"suite": "calcite", "index": 69, "verdict": "proven", "reason": null, "tested": 157, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.089}
+{"suite": "calcite", "index": 71, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.307}
+{"suite": "calcite", "index": 72, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.633}
+{"suite": "calcite", "index": 73, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.147}
+{"suite": "calcite", "index": 74, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.351}
+{"suite": "calcite", "index": 75, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.951}
+{"suite": "calcite", "index": 77, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.123}
+{"suite": "calcite", "index": 78, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.756}
+{"suite": "calcite", "index": 79, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.486}
+{"suite": "calcite", "index": 80, "verdict": "different", "reason": null, "tested": 0, "found_by": "proof", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [], "trap": "union-vs-union-all", "seconds": 0.133, "data": ""}
+{"suite": "calcite", "index": 81, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.558}
+{"suite": "calcite", "index": 82, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.345}
+{"suite": "calcite", "index": 83, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.316}
+{"suite": "calcite", "index": 84, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.629}
+{"suite": "calcite", "index": 85, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.291}
+{"suite": "calcite", "index": 76, "verdict": "proven", "reason": "the solver ran out of time.", "tested": 2400, "bound": 3, "ties_covered": false, "ties_excluded": false, "seconds": 8.196}
+{"suite": "calcite", "index": 87, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.421}
+{"suite": "calcite", "index": 88, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.479}
+{"suite": "calcite", "index": 86, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 8.305}
+{"suite": "calcite", "index": 90, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [1, 2], "trap": null, "seconds": 0.363, "data": "INSERT INTO dept (deptno, name) VALUES\n  (1, 'a'),\n  (2, 'a');\nINSERT INTO emp (deptno) VALUES\n  (1);"}
+{"suite": "calcite", "index": 91, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.434}
+{"suite": "calcite", "index": 89, "verdict": "proven", "reason": "the solver ran out of time.", "tested": 2400, "bound": 4, "ties_covered": false, "ties_excluded": false, "seconds": 8.143}
+{"suite": "calcite", "index": 93, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.92}
+{"suite": "calcite", "index": 94, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.642}
+{"suite": "calcite", "index": 95, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.788}
+{"suite": "calcite", "index": 96, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [2], "trap": "integer-division", "seconds": 0.471, "data": "INSERT INTO dept (deptno, name) VALUES\n  (2, 'a'),\n  (1, 'a');"}
+{"suite": "calcite", "index": 97, "verdict": "invalid", "reason": "InvalidInput: The second query uses * where a single value is needed.", "seconds": 0.005}
+{"suite": "calcite", "index": 98, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.098}
+{"suite": "calcite", "index": 92, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 6.217}
+{"suite": "calcite", "index": 100, "verdict": "unknown", "reason": "InvalidInput: The first query uses a function that is not allowed: BITWISE_AND_AGG.", "seconds": 0.002}
+{"suite": "calcite", "index": 101, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.454}
+{"suite": "calcite", "index": 102, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.704}
+{"suite": "calcite", "index": 99, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.609}
+{"suite": "calcite", "index": 103, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.561}
+{"suite": "calcite", "index": 104, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.572}
+{"suite": "calcite", "index": 105, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.332}
+{"suite": "calcite", "index": 107, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.082}
+{"suite": "calcite", "index": 106, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.491}
+{"suite": "calcite", "index": 109, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.359}
+{"suite": "calcite", "index": 110, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.448}
+{"suite": "calcite", "index": 111, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.867}
+{"suite": "calcite", "index": 108, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 6.346}
+{"suite": "calcite", "index": 113, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.952}
+{"suite": "calcite", "index": 112, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 6.428}
+{"suite": "calcite", "index": 114, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.422}
+{"suite": "calcite", "index": 116, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.309}
+{"suite": "calcite", "index": 117, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.343}
+{"suite": "calcite", "index": 115, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 5.98}
+{"suite": "calcite", "index": 119, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [2], "trap": null, "seconds": 0.46, "data": "INSERT INTO emp (deptno, ename, job) VALUES\n  (1, 'a', 'a'),\n  (1, 'a', 'b');"}
+{"suite": "calcite", "index": 120, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [2], "trap": null, "seconds": 0.515, "data": "INSERT INTO emp (deptno, ename, job, sal) VALUES\n  (1, 'a', 'b', 1),\n  (1, 'a', 'a', 1);"}
+{"suite": "calcite", "index": 121, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.585}
+{"suite": "calcite", "index": 122, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.645}
+{"suite": "calcite", "index": 123, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.421}
+{"suite": "calcite", "index": 118, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 5.299}
+{"suite": "calcite", "index": 125, "verdict": "invalid", "reason": "InvalidInput: The first query does not fit the schema. Unknown column: _f0", "seconds": 0.005}
+{"suite": "calcite", "index": 126, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [1, 3], "trap": null, "seconds": 0.71, "data": "INSERT INTO dept (deptno, name) VALUES\n  (1, 'a'),\n  (2, 'a'),\n  (3, 'a');\nINSERT INTO emp (deptno) VALUES\n  (1);"}
+{"suite": "calcite", "index": 127, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.543}
+{"suite": "calcite", "index": 128, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.697}
+{"suite": "calcite", "index": 129, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.421}
+{"suite": "calcite", "index": 130, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.682}
+{"suite": "calcite", "index": 124, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 5.893}
+{"suite": "calcite", "index": 131, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.195}
+{"suite": "calcite", "index": 132, "verdict": "unknown", "reason": "the prover does not support implicit conversion: text with integer.", "tested": 0, "seconds": 2.098}
+{"suite": "calcite", "index": 134, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.974}
+{"suite": "calcite", "index": 135, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.215}
+{"suite": "calcite", "index": 133, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 6.695}
+{"suite": "calcite", "index": 137, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.685}
+{"suite": "calcite", "index": 138, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.252}
+{"suite": "calcite", "index": 139, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.976}
+{"suite": "calcite", "index": 136, "verdict": "proven", "reason": "Out of time while building the formula.", "tested": 162, "bound": 4, "ties_covered": false, "ties_excluded": false, "seconds": 9.663}
+{"suite": "calcite", "index": 141, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.091}
+{"suite": "calcite", "index": 142, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.933}
+{"suite": "calcite", "index": 143, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.252}
+{"suite": "calcite", "index": 140, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 7.588}
+{"suite": "calcite", "index": 144, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.413}
+{"suite": "calcite", "index": 146, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.087}
+{"suite": "calcite", "index": 145, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.657}
+{"suite": "calcite", "index": 147, "verdict": "proven", "reason": null, "tested": 2800, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.855}
+{"suite": "calcite", "index": 149, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.429}
+{"suite": "calcite", "index": 150, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.738}
+{"suite": "calcite", "index": 148, "verdict": "proven", "reason": "the solver ran out of time.", "tested": 2400, "bound": 4, "ties_covered": false, "ties_excluded": false, "seconds": 7.925}
+{"suite": "calcite", "index": 152, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.277}
+{"suite": "calcite", "index": 153, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.336}
+{"suite": "calcite", "index": 154, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.498}
+{"suite": "calcite", "index": 155, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.471}
+{"suite": "calcite", "index": 156, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.359}
+{"suite": "calcite", "index": 157, "verdict": "invalid", "reason": "InvalidInput: PostgreSQL 16.16 does not accept the first query as it is written: function count(character varying, character varying) does not exist", "seconds": 0.095}
+{"suite": "calcite", "index": 151, "verdict": "proven", "reason": null, "tested": 2800, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.557}
+{"suite": "calcite", "index": 158, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.611}
+{"suite": "calcite", "index": 160, "verdict": "unknown", "reason": "the prover does not support STAR.", "tested": 0, "seconds": 0.045}
+{"suite": "calcite", "index": 159, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.602}
+{"suite": "calcite", "index": 161, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.327}
+{"suite": "calcite", "index": 163, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.723}
+{"suite": "calcite", "index": 162, "verdict": "proven", "reason": "Out of time while building the formula.", "tested": 2800, "bound": 4, "ties_covered": false, "ties_excluded": false, "seconds": 8.982}
+{"suite": "calcite", "index": 164, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.741}
+{"suite": "calcite", "index": 166, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.098}
+{"suite": "calcite", "index": 167, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.717}
+{"suite": "calcite", "index": 165, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [3, 2], "trap": "join-fan-out", "seconds": 2.293, "data": "INSERT INTO dept (deptno) VALUES\n  (1),\n  (2);\nINSERT INTO emp (empno, deptno, ename, job, mgr, hiredate, sal, comm, slacker) VALUES\n  (2, 1, 'a', 'a', 1, DATE '2024-01-01', 1, 1, TRUE),\n  (1, 1, 'a', 'a', 1, DATE '2024-01-01', 1, 1, TRUE),\n  (3, 1, 'a', 'a', 1, DATE '2024-01-01', 1, 1, TRUE);"}
+{"suite": "calcite", "index": 169, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.755}
+{"suite": "calcite", "index": 168, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.935}
+{"suite": "calcite", "index": 170, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.681}
+{"suite": "calcite", "index": 172, "verdict": "invalid", "reason": "InvalidInput: The second query uses * where a single value is needed.", "seconds": 0.007}
+{"suite": "calcite", "index": 171, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.869}
+{"suite": "calcite", "index": 174, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.054}
+{"suite": "calcite", "index": 175, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.324}
+{"suite": "calcite", "index": 176, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.562}
+{"suite": "calcite", "index": 173, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 7.97}
+{"suite": "calcite", "index": 177, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.998}
+{"suite": "calcite", "index": 179, "verdict": "proven", "reason": null, "tested": 2000, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.124}
+{"suite": "calcite", "index": 178, "verdict": "proven", "reason": null, "tested": 343, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.396}
+{"suite": "calcite", "index": 180, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.771}
+{"suite": "calcite", "index": 182, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.255}
+{"suite": "calcite", "index": 183, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 7.969}
+{"suite": "calcite", "index": 181, "verdict": "tested", "reason": "the prover does not support implicit conversion: text with integer.", "tested": 259, "seconds": 10.073}
+{"suite": "calcite", "index": 184, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [1], "trap": null, "seconds": 0.2, "data": "INSERT INTO emp (empno, deptno, sal) VALUES\n  (1, 1, 1);"}
+{"suite": "calcite", "index": 185, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.443}
+{"suite": "calcite", "index": 186, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.544}
+{"suite": "calcite", "index": 188, "verdict": "invalid", "reason": "InvalidInput: The second query uses * where a single value is needed.", "seconds": 0.006}
+{"suite": "calcite", "index": 187, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.873}
+{"suite": "calcite", "index": 189, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.157}
+{"suite": "calcite", "index": 190, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.264}
+{"suite": "calcite", "index": 191, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.67}
+{"suite": "calcite", "index": 193, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.043}
+{"suite": "calcite", "index": 194, "verdict": "invalid", "reason": "InvalidInput: The second query does not fit the schema. Unknown column: sal0", "seconds": 0.007}
+{"suite": "calcite", "index": 195, "verdict": "invalid", "reason": "InvalidInput: PostgreSQL 16.16 does not accept the first query as it is written: function count(character varying, character varying) does not exist", "seconds": 1.094}
+{"suite": "calcite", "index": 192, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.651}
+{"suite": "calcite", "index": 196, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.241}
+{"suite": "calcite", "index": 198, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.213}
+{"suite": "calcite", "index": 197, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.247}
+{"suite": "calcite", "index": 199, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.542}
+{"suite": "calcite", "index": 200, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.489}
+{"suite": "calcite", "index": 201, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [2], "trap": "integer-division", "seconds": 0.923, "data": "INSERT INTO dept (deptno, name) VALUES\n  (1, 'a'),\n  (2, 'a');"}
+{"suite": "calcite", "index": 202, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.917}
+{"suite": "calcite", "index": 203, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.383}
+{"suite": "calcite", "index": 205, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.933}
+{"suite": "calcite", "index": 204, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.143}
+{"suite": "calcite", "index": 207, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.637}
+{"suite": "calcite", "index": 206, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 6.239}
+{"suite": "calcite", "index": 209, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.234}
+{"suite": "calcite", "index": 208, "verdict": "tested", "reason": "the prover does not support two FROM items with the same name: t5.", "tested": 75400, "seconds": 9.708}
+{"suite": "calcite", "index": 211, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.979}
+{"suite": "calcite", "index": 212, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.368}
+{"suite": "calcite", "index": 210, "verdict": "proven", "reason": "the solver ran out of time.", "tested": 2400, "bound": 4, "ties_covered": false, "ties_excluded": false, "seconds": 8.576}
+{"suite": "calcite", "index": 214, "verdict": "unknown", "reason": "InvalidInput: The first query uses a function that is not allowed: BITWISE_OR_AGG.", "seconds": 0.003}
+{"suite": "calcite", "index": 213, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.949}
+{"suite": "calcite", "index": 216, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.089}
+{"suite": "calcite", "index": 215, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.538}
+{"suite": "calcite", "index": 218, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [2], "trap": "integer-division", "seconds": 0.257, "data": "INSERT INTO dept (deptno, name) VALUES\n  (2, 'a'),\n  (1, 'a');"}
+{"suite": "calcite", "index": 219, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.103}
+{"suite": "calcite", "index": 220, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.843}
+{"suite": "calcite", "index": 221, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.684}
+{"suite": "calcite", "index": 222, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.106}
+{"suite": "calcite", "index": 223, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.807}
+{"suite": "calcite", "index": 224, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.665}
+{"suite": "calcite", "index": 225, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.112}
+{"suite": "calcite", "index": 226, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.109}
+{"suite": "calcite", "index": 217, "verdict": "proven", "reason": "the solver ran out of time.", "tested": 2400, "bound": 4, "ties_covered": false, "ties_excluded": false, "seconds": 7.98}
+{"suite": "calcite", "index": 227, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.481}
+{"suite": "calcite", "index": 228, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.341}
+{"suite": "calcite", "index": 230, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.848}
+{"suite": "calcite", "index": 229, "verdict": "unknown", "reason": "the prover does not support FIRST_VALUE.", "tested": 0, "seconds": 1.708}
+{"suite": "calcite", "index": 231, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [3], "trap": "integer-division", "seconds": 0.304, "data": "INSERT INTO emp (sal) VALUES\n  (1),\n  (2),\n  (1);"}
+{"suite": "calcite", "index": 233, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [2], "trap": "integer-division", "seconds": 0.247, "data": "INSERT INTO dept (deptno, name) VALUES\n  (2, 'a'),\n  (1, 'a');"}
+{"suite": "calcite", "index": 234, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.079}
+{"suite": "calcite", "index": 232, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.822}
+{"suite": "calcite", "index": 235, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.676}
+{"suite": "calcite", "index": 237, "verdict": "proven", "reason": null, "tested": 2000, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.203}
+{"suite": "calcite", "index": 236, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.681}
+{"suite": "calcite", "index": 238, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.548}
+{"suite": "calcite", "index": 239, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 6.013}
+{"suite": "calcite", "index": 240, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 5.82}
+{"suite": "calcite", "index": 241, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.506}
+{"suite": "calcite", "index": 243, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.915}
+{"suite": "calcite", "index": 242, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.376}
+{"suite": "calcite", "index": 245, "verdict": "invalid", "reason": "InvalidInput: The first query uses a function that is not allowed: SINGLE_VALUE.", "seconds": 0.003}
+{"suite": "calcite", "index": 246, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.757}
+{"suite": "calcite", "index": 247, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.878}
+{"suite": "calcite", "index": 244, "verdict": "proven", "reason": null, "tested": 729, "bound": 5, "ties_covered": true, "ties_excluded": false, "seconds": 6.279}
+{"suite": "calcite", "index": 248, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.768}
+{"suite": "calcite", "index": 249, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.204}
+{"suite": "calcite", "index": 251, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.034}
+{"suite": "calcite", "index": 252, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.764}
+{"suite": "calcite", "index": 250, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.662}
+{"suite": "calcite", "index": 253, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.109}
+{"suite": "calcite", "index": 255, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.519}
+{"suite": "calcite", "index": 256, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [1, 1], "trap": "left-join-where", "seconds": 0.63, "data": "INSERT INTO dept (deptno, name) VALUES\n  (1, 'a');\nINSERT INTO emp (deptno, empno, ename, job, mgr, hiredate, sal, comm, slacker) VALUES\n  (1, 1, 'a', 'a', 1, DATE '2024-01-01', 101, 1, TRUE);"}
+{"suite": "calcite", "index": 257, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [2], "trap": null, "seconds": 0.413, "data": "INSERT INTO emp (deptno, job, sal, comm) VALUES\n  (1, 'a', 1, 1),\n  (1, 'a', 1, 1);"}
+{"suite": "calcite", "index": 258, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.519}
+{"suite": "calcite", "index": 259, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.452}
+{"suite": "calcite", "index": 260, "verdict": "invalid", "reason": "InvalidInput: The second query does not fit the schema. Unknown column: expr_0", "seconds": 0.006}
+{"suite": "calcite", "index": 254, "verdict": "tested", "reason": "the answer depends on what FIRST_10 returns, which the prover treats as a black box.", "tested": 59580, "seconds": 9.904}
+{"suite": "calcite", "index": 261, "verdict": "proven", "reason": "the solver ran out of time.", "tested": 2400, "bound": 3, "ties_covered": false, "ties_excluded": false, "seconds": 8.342}
+{"suite": "calcite", "index": 262, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.983}
+{"suite": "calcite", "index": 264, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.375}
+{"suite": "calcite", "index": 265, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.353}
+{"suite": "calcite", "index": 266, "verdict": "proven", "reason": null, "tested": 2000, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.121}
+{"suite": "calcite", "index": 267, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.77}
+{"suite": "calcite", "index": 268, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.08}
+{"suite": "calcite", "index": 269, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.508}
+{"suite": "calcite", "index": 263, "verdict": "proven", "reason": "the solver ran out of time.", "tested": 2400, "bound": 3, "ties_covered": false, "ties_excluded": false, "seconds": 8.265}
+{"suite": "calcite", "index": 271, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.596}
+{"suite": "calcite", "index": 270, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 8.052}
+{"suite": "calcite", "index": 273, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.675}
+{"suite": "calcite", "index": 274, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.883}
+{"suite": "calcite", "index": 275, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [2], "trap": "integer-division", "seconds": 0.653, "data": "INSERT INTO dept (deptno, name) VALUES\n  (1, 'a'),\n  (2, 'a');"}
+{"suite": "calcite", "index": 276, "verdict": "invalid", "reason": "InvalidInput: PostgreSQL 16.16 does not accept the first query as it is written: function count(integer, integer) does not exist", "seconds": 1.055}
+{"suite": "calcite", "index": 272, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 6.687}
+{"suite": "calcite", "index": 278, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.368}
+{"suite": "calcite", "index": 279, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.148}
+{"suite": "calcite", "index": 277, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.081}
+{"suite": "calcite", "index": 281, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 5.019}
+{"suite": "calcite", "index": 282, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.095}
+{"suite": "calcite", "index": 283, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.786}
+{"suite": "calcite", "index": 280, "verdict": "proven", "reason": "the solver ran out of time.", "tested": 2400, "bound": 3, "ties_covered": false, "ties_excluded": false, "seconds": 8.293}
+{"suite": "calcite", "index": 285, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.502}
+{"suite": "calcite", "index": 286, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.707}
+{"suite": "calcite", "index": 284, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.63}
+{"suite": "calcite", "index": 288, "verdict": "unknown", "reason": "InvalidInput: The first query uses a function that is not allowed: BITWISE_AND_AGG.", "seconds": 0.003}
+{"suite": "calcite", "index": 289, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.969}
+{"suite": "calcite", "index": 287, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.217}
+{"suite": "calcite", "index": 290, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.924}
+{"suite": "calcite", "index": 291, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.186}
+{"suite": "calcite", "index": 292, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.999}
+{"suite": "calcite", "index": 293, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.212}
+{"suite": "calcite", "index": 295, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.69}
+{"suite": "calcite", "index": 296, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.127}
+{"suite": "calcite", "index": 297, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.429}
+{"suite": "calcite", "index": 294, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 6.009}
+{"suite": "calcite", "index": 299, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.157}
+{"suite": "calcite", "index": 300, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.4}
+{"suite": "calcite", "index": 301, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.627}
+{"suite": "calcite", "index": 298, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 7.271}
+{"suite": "calcite", "index": 302, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.823}
+{"suite": "calcite", "index": 303, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.958}
+{"suite": "calcite", "index": 305, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.373}
+{"suite": "calcite", "index": 306, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.21}
+{"suite": "calcite", "index": 307, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.307}
+{"suite": "calcite", "index": 308, "verdict": "proven", "reason": null, "tested": 2000, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.122}
+{"suite": "calcite", "index": 309, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.222}
+{"suite": "calcite", "index": 304, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 6.802}
+{"suite": "calcite", "index": 311, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.554}
+{"suite": "calcite", "index": 310, "verdict": "proven", "reason": null, "tested": 231, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.397}
+{"suite": "calcite", "index": 312, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.056}
+{"suite": "calcite", "index": 314, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.383}
+{"suite": "calcite", "index": 313, "verdict": "proven", "reason": null, "tested": 229, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.787}
+{"suite": "calcite", "index": 315, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.185}
+{"suite": "calcite", "index": 317, "verdict": "invalid", "reason": "InvalidInput: The first query does not fit the schema. Unknown column: _f0", "seconds": 0.003}
+{"suite": "calcite", "index": 316, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.175}
+{"suite": "calcite", "index": 318, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.744}
+{"suite": "calcite", "index": 319, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.803}
+{"suite": "calcite", "index": 321, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.655}
+{"suite": "calcite", "index": 322, "verdict": "invalid", "reason": "InvalidInput: PostgreSQL 16.16 does not accept the first query as it is written: function count(integer, character varying) does not exist", "seconds": 1.074}
+{"suite": "calcite", "index": 323, "verdict": "invalid", "reason": "InvalidInput: The second query uses * where a single value is needed.", "seconds": 0.013}
+{"suite": "calcite", "index": 324, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.449}
+{"suite": "calcite", "index": 325, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [2], "trap": null, "seconds": 0.318, "data": "INSERT INTO emp (deptno, job, sal, comm) VALUES\n  (1, 'a', 1, 1),\n  (1, 'a', 1, 1);"}
+{"suite": "calcite", "index": 326, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.521}
+{"suite": "calcite", "index": 327, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.775}
+{"suite": "calcite", "index": 328, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.119}
+{"suite": "calcite", "index": 329, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [1, 3], "trap": null, "seconds": 0.451, "data": "INSERT INTO dept (deptno, name) VALUES\n  (2, 'a'),\n  (3, 'a'),\n  (1, 'a');\nINSERT INTO emp (deptno) VALUES\n  (1);"}
+{"suite": "calcite", "index": 330, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.218}
+{"suite": "calcite", "index": 331, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.994}
+{"suite": "calcite", "index": 320, "verdict": "proven", "reason": null, "tested": 2800, "bound": 5, "ties_covered": false, "ties_excluded": true, "seconds": 9.09}
+{"suite": "calcite", "index": 332, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.607}
+{"suite": "calcite", "index": 334, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.341}
+{"suite": "calcite", "index": 335, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.404}
+{"suite": "calcite", "index": 336, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.563}
+{"suite": "calcite", "index": 337, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.885}
+{"suite": "calcite", "index": 338, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.06}
+{"suite": "calcite", "index": 339, "verdict": "invalid", "reason": "InvalidInput: The second query uses a function that is not allowed: SINGLE_VALUE.", "seconds": 0.008}
+{"suite": "calcite", "index": 340, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.449}
+{"suite": "calcite", "index": 333, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.426}
+{"suite": "calcite", "index": 341, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.404}
+{"suite": "calcite", "index": 343, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.851}
+{"suite": "calcite", "index": 344, "verdict": "proven", "reason": null, "tested": 2000, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.127}
+{"suite": "calcite", "index": 345, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.142}
+{"suite": "calcite", "index": 346, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.724}
+{"suite": "calcite", "index": 347, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.421}
+{"suite": "calcite", "index": 348, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.918}
+{"suite": "calcite", "index": 349, "verdict": "invalid", "reason": "InvalidInput: The second query uses a function that is not allowed: SINGLE_VALUE.", "seconds": 0.006}
+{"suite": "calcite", "index": 350, "verdict": "invalid", "reason": "InvalidInput: The first query does not fit the schema. Unknown column: _f0", "seconds": 0.005}
+{"suite": "calcite", "index": 351, "verdict": "unknown", "reason": "the prover does not support STAR.", "tested": 0, "seconds": 0.05}
+{"suite": "calcite", "index": 352, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [2], "trap": "integer-division", "seconds": 0.409, "data": "INSERT INTO emp (deptno, ename, job, sal, comm) VALUES\n  (1, 'ok', 'a', 1, 1),\n  (1, 'ok', 'a', 1, 2);"}
+{"suite": "calcite", "index": 353, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.498}
+{"suite": "calcite", "index": 342, "verdict": "tested", "reason": "the prover does not support two FROM items with the same name: t5.", "tested": 69400, "seconds": 9.925}
+{"suite": "calcite", "index": 355, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.482}
+{"suite": "calcite", "index": 356, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.541}
+{"suite": "calcite", "index": 357, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.984}
+{"suite": "calcite", "index": 354, "verdict": "proven", "reason": null, "tested": 224, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 5.886}
+{"suite": "calcite", "index": 358, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.324}
+{"suite": "calcite", "index": 360, "verdict": "invalid", "reason": "InvalidInput: The first query does not fit the schema. Unknown column: _f0", "seconds": 0.011}
+{"suite": "calcite", "index": 359, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.582}
+{"suite": "calcite", "index": 361, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.691}
+{"suite": "calcite", "index": 363, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.495}
+{"suite": "calcite", "index": 362, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 4.368}
+{"suite": "calcite", "index": 365, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.072}
+{"suite": "calcite", "index": 366, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.561}
+{"suite": "calcite", "index": 367, "verdict": "different", "reason": null, "tested": 200, "found_by": "search", "confirmed_on": ["PostgreSQL 16.16", "DuckDB 2.0.1"], "order_only": false, "on_tie": false, "rows": [2], "trap": null, "seconds": 0.301, "data": "INSERT INTO emp (deptno, job, sal) VALUES\n  (1, 'a', 1),\n  (1, 'a', 1);"}
+{"suite": "calcite", "index": 368, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.247}
+{"suite": "calcite", "index": 364, "verdict": "tested", "reason": "the answer depends on what FIRST_10 returns, which the prover treats as a black box.", "tested": 53574, "seconds": 9.917}
+{"suite": "calcite", "index": 369, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 5.616}
+{"suite": "calcite", "index": 370, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.939}
+{"suite": "calcite", "index": 371, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.983}
+{"suite": "calcite", "index": 372, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.048}
+{"suite": "calcite", "index": 374, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.828}
+{"suite": "calcite", "index": 375, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.473}
+{"suite": "calcite", "index": 373, "verdict": "proven", "reason": null, "tested": 240, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.241}
+{"suite": "calcite", "index": 376, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.844}
+{"suite": "calcite", "index": 377, "verdict": "invalid", "reason": "InvalidInput: PostgreSQL 16.16 does not accept the first query as it is written: function count(character varying, character varying) does not exist", "seconds": 1.136}
+{"suite": "calcite", "index": 378, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 2.015}
+{"suite": "calcite", "index": 379, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.504}
+{"suite": "calcite", "index": 381, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.565}
+{"suite": "calcite", "index": 382, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.666}
+{"suite": "calcite", "index": 383, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.647}
+{"suite": "calcite", "index": 384, "verdict": "invalid", "reason": "InvalidInput: The second query uses a function that is not allowed: SINGLE_VALUE.", "seconds": 0.006}
+{"suite": "calcite", "index": 385, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.824}
+{"suite": "calcite", "index": 386, "verdict": "proven", "reason": null, "tested": 24, "bound": 0, "ties_covered": false, "ties_excluded": false, "seconds": 0.139}
+{"suite": "calcite", "index": 387, "verdict": "proven", "reason": null, "tested": 2000, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.128}
+{"suite": "calcite", "index": 388, "verdict": "invalid", "reason": "InvalidInput: PostgreSQL 16.16 does not accept the first query as it is written: function count(integer, integer, integer) does not exist", "seconds": 1.058}
+{"suite": "calcite", "index": 380, "verdict": "tested", "reason": "the answer depends on what FIRST_10 returns, which the prover treats as a black box.", "tested": 53562, "seconds": 10.012}
+{"suite": "calcite", "index": 389, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 5.422}
+{"suite": "calcite", "index": 390, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.185}
+{"suite": "calcite", "index": 392, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.41}
+{"suite": "calcite", "index": 393, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.443}
+{"suite": "calcite", "index": 394, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 0.47}
+{"suite": "calcite", "index": 395, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.325}
+{"suite": "calcite", "index": 391, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 3.371}
+{"suite": "calcite", "index": 396, "verdict": "proven", "reason": null, "tested": 2400, "bound": 5, "ties_covered": false, "ties_excluded": false, "seconds": 1.053}

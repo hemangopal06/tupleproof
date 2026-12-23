@@ -1,0 +1,104 @@
+[project]
+name = "tupleproof"
+version = "0.1.0"
+description = "Proves two SQL queries return the same answer, or shows the smallest table where they don't."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{ name = "Heman Naidu" }]
+keywords = ["sql", "formal-verification", "smt", "z3", "duckdb", "postgresql", "dbt", "mcp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Database",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+  "duckdb>=1.4,<3",
+  "rich>=13",
+  "sqlglot>=30,<31",
+  "typer>=0.15",
+  "z3-solver>=4.13,<6",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2"]
+server = [
+  "alembic>=1.14",
+  "fastapi>=0.115",
+  "prometheus-client>=0.21",
+  "psycopg[binary]>=3.2",
+  "pydantic-settings>=2.6",
+  "sqlalchemy>=2.0",
+  "uvicorn[standard]>=0.32",
+]
+mysql = ["pymysql>=1.1"]
+mcp = ["mcp>=2,<3"]
+dev = [
+  "cvc5>=1.2",
+  "httpx>=0.28",
+  "hypothesis>=6.120",
+  "mypy>=1.13",
+  "pytest>=8.3",
+  "pytest-cov>=6",
+  "pytest-timeout>=2.3",
+  "pytest-xdist>=3.6",
+  "ruff>=0.8",
+  "types-PyMySQL>=1.1",
+]
+
+[project.scripts]
+tupleproof = "tupleproof.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tupleproof"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+timeout = 600
+
+[tool.coverage.run]
+source = ["tupleproof"]
+branch = true
+
+[tool.coverage.report]
+skip_covered = true
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests", "bench"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RUF", "PT", "S"]
+ignore = [
+  "S101",   # asserts state invariants; they are not input validation
+  "S608",   # SQL is assembled from parsed, allowlisted syntax trees; see parse.py
+  "RUF001", "RUF002", "RUF003",
+  "SIM108",
+  "SIM905",  # word lists are easier to read as text
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "PT011", "PT018"]
+"bench/**" = ["S"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["tupleproof"]
+mypy_path = "src"
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+[[tool.mypy.overrides]]
+module = ["z3.*", "duckdb.*", "sqlglot.*", "cvc5.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

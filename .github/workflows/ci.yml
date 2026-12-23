@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    # Real servers, because the interpreter is only as good as its agreement with them.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_INITDB_ARGS: --locale=C.UTF-8  # what a letter's upper case is depends on it: ß or SS
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 30
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports: ["3306:3306"]
+        options: --health-cmd "mysqladmin ping -h 127.0.0.1" --health-interval 2s --health-retries 45
+    env:
+      TUPLEPROOF_TEST_POSTGRES: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+      TUPLEPROOF_TEST_MYSQL: mysql://root@127.0.0.1:3306
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+      - run: uv sync --locked --all-extras
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest -n auto
+
+  web:
+    name: Web
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      - run: uv sync --locked --extra server
+      - run: npm ci
+        working-directory: web
+      - run: npm run lint
+        working-directory: web
+      - run: npm test
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npm run e2e
+        working-directory: web
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: web/playwright-report
+
+  image:
+    name: Container
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --detach
+      - run: curl -sf --retry 60 --retry-delay 1 --retry-all-errors localhost:8000/readyz
+      - name: Run one check through the whole system
+        run: |
+          id=$(curl -sf localhost:8000/api/v1/checks -H 'content-type: application/json' -d '{
+            "schema": "CREATE TABLE t (id INT PRIMARY KEY, x INT);",
+            "a": "SELECT COUNT(*) FROM t", "b": "SELECT COUNT(x) FROM t"}' | jq -r .id)
+          for _ in $(seq 30); do
+            out=$(curl -sf "localhost:8000/api/v1/checks/$id"); status=$(jq -r .status <<< "$out")
+            [ "$status" = done ] && break; sleep 1
+          done
+          jq '{status, verdict: .report.verdict, confirmed_on: .report.counterexample.confirmed_on}' <<< "$out"
+          jq -e '.report.verdict == "different" and (.report.counterexample.confirmed_on | length) == 2' <<< "$out"
+      - run: docker compose logs
+        if: failure()
