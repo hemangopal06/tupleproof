@@ -8,6 +8,8 @@ setlocal
 cd /d "%~dp0"
 title Tupleproof
 set "PATH=%USERPROFILE%\.local\bin;%PATH%"
+rem PowerShell 7 leaves its modules here if this is started from it, and Windows PowerShell stumbles over them.
+set "PSModulePath="
 
 where uv >nul 2>nul
 if not errorlevel 1 goto page
